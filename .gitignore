@@ -1,0 +1,20 @@
+# Game files and everything made from them
+**/assets/
+**/generated/
+*.xex
+*.iso
+*.big
+*.fxo
+*.dksh
+*.ucode*
+*.nro
+*.elf
+*.zip
+# Builds
+**/out/
+__pycache__/
+# Based on projects without a licence file, see THIRD_PARTY.md
+/ra3_nvk/src/gpu/
+/ra3_nvk/switch/
+/tools/shader/xenos2glsl.py
+/tools/shader/vs_generic_key.py

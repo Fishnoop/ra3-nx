@@ -1,0 +1,9 @@
+CMAKE_BUILD_TYPE:STRING=Release
+CMAKE_TOOLCHAIN_FILE:UNINITIALIZED=/root/w/xbox360-nx/tools/switch/cmake/switch-devkitA64.cmake
+CMAKE_EXTRA_GENERATOR:INTERNAL=
+CMAKE_GENERATOR:INTERNAL=Ninja
+RA3_ELF2NRO:FILEPATH=/opt/devkitpro/tools/bin/elf2nro
+RA3_LTO:BOOL=ON
+RA3_ROMFS:PATH=/root/w/ra3sh/romfs
+REXSDK_DIR:PATH=/root/w/sdk-nvk
+REXSDK_VERSION:STRING=

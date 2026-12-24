@@ -1,0 +1,48 @@
+SDK: github.com/nx-mod/rexglue-sdk-nx, Stand 678f3ff20ef4229b2653410da7e8328973b2f081
+Vorlage: github.com/nx-mod/xbox360-nx, Stand f1384c619be7680feb55038a692469171b63d69c
+Mesa (NVK): danfromtico/mesa-switch 1a8c1a66d6f, siehe mesabuild.sh
+mesa-switch.patch: Aenderungen am Treiber (fehlende Teile, Warteschlange der GPU)
+aenderungen.patch: Aenderungen an Vorlage (tools/) und SDK
+sdk-nvk.patch: zusaetzlich fuer die Version mit Grafik (Vulkan-Teile der Switch,
+  Quelle: StevensND/nfsmw-nx, Commit bae2f5b, Ordner sdk)
+ra3 = ohne Grafik (deko3d), ra3_nvk = mit Grafik, ra3_host = Linux-Testbuild
+Der Ordner generated/ fehlt absichtlich: Er entsteht mit "rexglue codegen" aus der eigenen default.xex.
+
+deko3D-Ausgabe (ab Testbuild 9)
+  ra3_nvk/src/gpu: nach legobatman-recomp und cvhd-recomp, siehe UPSTREAM.txt
+  Shader: Data/system.big enthält data\shaders\*.fxo (EA-RefPack). shader_aus_fxo.py zieht den Microcode heraus,
+  disasm_dump.cpp (gegen das SDK gebaut) disassembliert ihn, alltr.sh übersetzt mit xenos2glsl.py und uam aus
+  devkitPro nach DKSH und füllt den romfs-Ordner (RA3_ROMFS). Die Shader selbst sind Spielinhalt und fehlen hier.
+
+Spielcode ab Testbuild 13
+  ra3/overrides.toml legt die Register des Spiels in lokale Variablen (cr_as_local, non_volatile_as_local ...).
+  Nach JEDEM "rexglue codegen": python3 -I tools/llamadas_directas.py --gen <Pfad>/ra3/generated/default
+  Danach in ra3_recomp*.cpp für die vier Funktionen, die ra3_aufloesung.cpp ersetzt (822937F8, 822938B0, 827FB2A8,
+  829A9928), __imp__sub_X(ctx, base); wieder zu sub_X(ctx, base); machen, sonst wird der Ersatz umgangen.
+  ra3_host nutzt dasselbe Manifest wie ra3 (setjmp/longjmp). RA3_LTO=ON: das Binden dauert etwa sechs Minuten.
+
+Spielcode ab Testbuild 14
+  Zusätzlich nach llamadas_directas.py, aus github.com/KazekiKitten/fh1-nx, Ordner tools, in dieser Reihenfolge auf
+  ra3/generated/default (Ziel als Ordner, --gen Ordner oder ra3_pch.h):
+    pch_no_volatile, loop_barriers, tail_calls_plain, flush_mode_flow (--sources ra3_nvk/src und SDK, --tomls ra3),
+    vec_byteswap, pch_neon_shuffles, float_loads, loop_locals, leaf_locals, loop_barriers (noch einmal)
+  Danach in ra3_pch.h die Zeile  #include <rex/ppc/float_be.h>  löschen und codegen.build.stamp mit touch erneuern.
+  context.h des SDK braucht flushModeIsOn/flushModeIsOff (in sdk-nvk.patch). ra3_host zählt damit falsche Beweise.
+  Prüfen: tools/find_self_loops.py auf die ELF anwenden und mit dem Build davor vergleichen.
+
+Shader ab Testbuild 15
+  alltr.sh ruft zusätzlich zwei eigene Werkzeuge auf: flach.py (Eckpunkt-Shader ohne datenabhängige Sprünge) und
+  takt.py (berichtigt die Takt-Angaben in den fertigen DKSH-Dateien: keine Doppelausgabe, Barrieren mit mindestens zwei
+  Takten). Beschreibung der beiden uam-Fehler: github.com/YottaImoto/DRVSF-NX, app/thirdparty/uam/PATCHES.md, 7 und 8.
+
+Shader ab Testbuild 16
+  alltr.sh ruft zusätzlich endlich.py auf (einfache Produkte, Unendlich wird an der Quelle begrenzt) und schnell.py (kurze
+  Fassung der Pixel-Shader ohne Alphatest, shader_*.fast.frag). deko3d_backend.cpp wählt sie pro Zeichenaufruf.
+
+Ab Testbuild 17
+  1080p: deko3d_backend.cpp WantedScale(), nur Bildziele mit 1280 Punkten Breite wachsen (18/12). Die Bilder der
+  Ausgabe sind 1920x1080, bei 720p wird nur die linke obere Ecke gezeigt (dkSwapchainSetCrop).
+  Profil und Tastatur: src/ui/switch_keyboard.cpp im SDK (sdk-nvk.patch). cvars: user_name,
+  keyboard_text (antwortet am PC auf jede Tastaturabfrage). Testhost: Datei /tmp/nodraw zeichnet nur jedes 60. Bild.
+  Name beim Speichern: src/ra3_spielstand.cpp ersetzt sub_822201E0 und sub_822221F8. Nach jedem Codegen auch für
+  822201E0 __imp__sub_X(ctx, base); zu sub_X(ctx, base); machen (steht in ra3_recomp.107.cpp).

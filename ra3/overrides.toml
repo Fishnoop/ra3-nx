@@ -1,0 +1,202 @@
+# --- Geschwindigkeit: Xbox-Register als C++-Variablen statt Speicherfelder. Muss VOR der ersten [tabelle] stehen.
+cr_as_local = true
+xer_as_local = true
+ctr_as_local = true
+non_volatile_as_local = true
+reserved_as_local = true
+skip_msr = true
+
+# setjmp/longjmp der C-Bibliothek: libjpeg und andere Lader brechen damit ab; ohne diese Zeilen
+# kehrt longjmp zum falschen Aufrufer zurück und der Startbildschirm hängt.
+setjmp_address = 0x8281CE70
+longjmp_address = 0x8281E0A0
+
+# Ziele, die nur per direktem Sprung (b) erreicht werden; die Analyse erkennt sie nicht selbst als Funktion.
+[functions]
+"0x82A02E20" = {}   # b bei 0x82A0375C
+"0x8267FE00" = {}   # b bei 0x8267FF40
+"0x82994818" = {}   # b bei 0x826690F4
+"0x828473D8" = {}   # b bei 0x828474F4
+"0x823DBF30" = {}   # b bei 0x822A2AD0
+"0x8229CA38" = {}   # b bei 0x822EF0EC
+"0x82297780" = {}   # b bei 0x8229B48C
+
+# Echte Funktionsanfänge, deren Grenzen die Analyse falsch gelegt hat (bedingte Sprünge gingen sonst ins Leere).
+"0x8261BE88" = { end = 0x8261BF30 }
+"0x823F9FA8" = { end = 0x823FA030 }
+
+# Code pointers into unclaimed gaps, stored in data (vtables, callback tables) or built in code (lis/addi:
+# callbacks passed at run time), accepted by tools/pointer_fixpoint.py pass 1: the scratch listing fits
+# in the gap (or continues only into a registered function it branches to: "then the registered tail"),
+# ends in a terminator and reads no register that is undefined at a function entry. The comment says
+# where the pointer is stored ("pointer at") or built ("built at", inside the code range).
+"0x821B77C8" = { }  # 3 instructions, built at 0x821B7808
+"0x821D7C5C" = { share_registers = true }  # Endstueck von 0x821D7xxx: liest r31 des Aufrufers
+"0x821DA0C0" = { }  # 4 instructions, pointer at 0x8202D310
+"0x822190C8" = { }  # 3 instructions, pointer at 0x82034BE0
+"0x8222AC58" = { }  # 12 instructions, pointer at 0x82035288
+"0x8223E8C8" = { }  # 4 instructions, built at 0x82251488 (+16 more)
+"0x82267A08" = { }  # 5 instructions, pointer at 0x820396F8
+"0x82267A88" = { }  # 8 instructions, pointer at 0x82039CF4
+"0x8226A280" = { }  # 4 instructions, pointer at 0x820396A4
+"0x822959A8" = { }  # 10 instructions, built at 0x822D873C
+"0x82297770" = { }  # 4 instructions, pointer at 0x8202D160 (+113 more)
+"0x822EFC60" = { }  # 6 instructions, pointer at 0x8204371C (+4 more)
+"0x8231FD58" = { }  # 4 instructions, built at 0x8233B1AC
+"0x8231FD68" = { }  # 4 instructions, built at 0x8233B30C
+"0x8231FD78" = { }  # 4 instructions, built at 0x8233B0A8
+"0x8231FD88" = { }  # 4 instructions, built at 0x8233B200
+"0x8231FD98" = { }  # 4 instructions, built at 0x8233AFA8
+"0x8231FDA8" = { }  # 4 instructions, built at 0x8233B0FC
+"0x8231FDB8" = { }  # 4 instructions, built at 0x8233B258
+"0x8231FDC8" = { }  # 4 instructions, built at 0x8233B000
+"0x8231FDD8" = { }  # 4 instructions, built at 0x8233B154
+"0x8231FDE8" = { }  # 4 instructions, built at 0x8233B2B4
+"0x823B0FE8" = { }  # 14 instructions, pointer at 0x8206742C
+"0x823D32C8" = { }  # 4 instructions, pointer at 0x82068B14
+"0x823D32D8" = { }  # 4 instructions, pointer at 0x82068B1C
+"0x823D32E8" = { }  # 2 instructions, pointer at 0x82068B2C
+"0x823D3300" = { }  # 4 instructions, pointer at 0x82068B0C
+"0x823D3310" = { }  # 4 instructions, pointer at 0x82068B18
+"0x823D6018" = { }  # 4 instructions, pointer at 0x82068C2C
+"0x823D6028" = { }  # 2 instructions, pointer at 0x82068C58
+"0x823D6050" = { }  # 4 instructions, pointer at 0x82068C1C
+"0x823D6060" = { }  # 4 instructions, pointer at 0x82068C20
+"0x823D6070" = { }  # 4 instructions, pointer at 0x82068C28
+"0x823D6550" = { }  # 4 instructions, pointer at 0x82068CA4
+"0x823D6560" = { }  # 2 instructions, pointer at 0x82068C70 (+1 more)
+"0x823D6568" = { }  # 2 instructions, pointer at 0x82068CCC
+"0x823D6590" = { }  # 4 instructions, pointer at 0x82068C94
+"0x823D65A0" = { }  # 4 instructions, pointer at 0x82068C98
+"0x823D65B0" = { }  # 4 instructions, pointer at 0x82068CA0
+"0x823DF370" = { }  # 4 instructions, pointer at 0x82085944
+"0x823DF730" = { }  # 9 instructions, pointer at 0x8207C1A0
+"0x823E14B0" = { }  # 5 instructions, pointer at 0x82088E30
+"0x823E1B90" = { }  # 3 instructions, pointer at 0x82089638 (+1 more)
+"0x823E1FB0" = { }  # 9 instructions, pointer at 0x82088270
+"0x823E2BC8" = { }  # 3 instructions, pointer at 0x8208614C
+"0x823E2F50" = { }  # 9 instructions, pointer at 0x82087064
+"0x823E3380" = { }  # 7 instructions, pointer at 0x82072AD0 (+2 more)
+"0x823EA578" = { }  # 4 instructions, pointer at 0x8207403C (+33 more)
+"0x823EC700" = { }  # 5 instructions, pointer at 0x82071D74 (+6 more)
+"0x823EC830" = { }  # 6 instructions, pointer at 0x820617B4
+"0x823F8B08" = { }  # 10 instructions, pointer at 0x82088DF8
+"0x823F9E60" = { }  # 11 instructions, pointer at 0x82088400 (+6 more)
+"0x8240E680" = { }  # 5 instructions, pointer at 0x8207F8E4
+"0x82443D00" = { }  # 7 instructions, pointer at 0x820737EC
+"0x824E9268" = { }  # 4 instructions, pointer at 0x82080004
+"0x824FA750" = { }  # 4 instructions, pointer at 0x8207348C
+"0x8251CE08" = { }  # 2 instructions, pointer at 0x82090170
+"0x8251CE10" = { }  # 2 instructions, pointer at 0x82090190
+"0x8255F448" = { }  # 3 instructions, pointer at 0x82094040
+"0x82594C30" = { }  # 7 in the gap, then the registered tail sub_82594C4C, sub_82594C54, pointer at 0x82098FC4 (+1 more)
+"0x82625B48" = { }  # 3 instructions, pointer at 0x820A32C4
+"0x8266AB88" = { }  # 8 instructions, pointer at 0x820AC578
+"0x8266C2E8" = { }  # 7 instructions, pointer at 0x820AC60C (+4 more)
+"0x82678038" = { }  # 1 instructions, built at 0x8269D958 (+1 more)
+"0x8267BC00" = { }  # 11 instructions, built at 0x82683588
+"0x82685578" = { }  # 18 instructions, pointer at 0x820AC7B4
+"0x82685820" = { }  # 8 instructions, pointer at 0x820AC804
+"0x82685B28" = { }  # 8 instructions, pointer at 0x820AC824
+"0x8268B910" = { }  # 3 instructions, pointer at 0x820AC784
+"0x8268B930" = { }  # 4 instructions, pointer at 0x820AC7E4
+"0x8268B940" = { }  # 4 instructions, pointer at 0x820AC7C8
+"0x8268B950" = { }  # 4 instructions, pointer at 0x820AC7FC (+1 more)
+"0x8268C618" = { }  # 4 instructions, pointer at 0x820AC8EC
+"0x8268EEA0" = { }  # 4 instructions, pointer at 0x820AC974
+"0x8268EEB0" = { }  # 4 instructions, pointer at 0x820AC964
+"0x8268EEC0" = { }  # 4 instructions, pointer at 0x820AC968
+"0x8269BEC0" = { }  # 4 instructions, pointer at 0x820ACBFC
+"0x8269BED0" = { }  # 4 instructions, pointer at 0x820ACC04
+"0x8269BEE0" = { }  # 4 instructions, pointer at 0x820ACBF4
+"0x8269BEF0" = { }  # 4 instructions, pointer at 0x820ACBF0
+"0x826AA408" = { }  # 15 instructions, pointer at 0x820AF7F8
+"0x826AC6E0" = { }  # 2 instructions, pointer at 0x820AEF68
+"0x826AD4F0" = { }  # 3 instructions, pointer at 0x820AF000
+"0x826B4E78" = { }  # 2 instructions, built at 0x826DC748
+"0x826C00D8" = { }  # 4 instructions, built at 0x826DD898
+"0x826DE788" = { }  # 4 instructions, pointer at 0x820B0A8C (+6 more)
+"0x826DE798" = { }  # 3 instructions, pointer at 0x820B03A0
+"0x826DEED0" = { }  # 7 instructions, pointer at 0x820B18EC
+"0x826EA1C0" = { }  # 2 instructions, pointer at 0x820B182C
+"0x826EA1C8" = { }  # 2 instructions, pointer at 0x820B1828
+"0x82702A50" = { }  # 4 instructions, pointer at 0x820B7DF0
+"0x8281F230" = { }  # 1 instructions, built at 0x8281F618
+"0x82839D18" = { }  # 4 instructions, built at 0x82839D5C
+"0x82861658" = { }  # 6 instructions, built at 0x82861404 (+1 more)
+"0x828654A8" = { }  # 15 instructions, pointer at 0x82AA55E4
+"0x8288FED0" = { }  # 28 instructions, pointer at 0x82AA6E94
+"0x8291FAE0" = { }  # 4 instructions, pointer at 0x820E6300
+"0x82928978" = { }  # 2 instructions, pointer at 0x820E7DF8
+"0x8293AB28" = { }  # 6 instructions, pointer at 0x820E8E78
+"0x8293AB40" = { }  # 2 instructions, pointer at 0x820E8E68
+"0x8293EA78" = { }  # 2 instructions, pointer at 0x820EA4E0
+"0x82948730" = { }  # 2 instructions, pointer at 0x820EB5C0 (+1 more)
+"0x8294E3F0" = { }  # 2 instructions, pointer at 0x820EBA60 (+28 more)
+"0x829505A8" = { }  # 4 instructions, built at 0x8233AC44 (+4 more)
+"0x829505B8" = { }  # 4 instructions, built at 0x8233AF00 (+3 more)
+"0x829505C8" = { }  # 4 instructions, built at 0x8233A890 (+13 more)
+"0x829505D8" = { }  # 4 instructions, built at 0x8233A9F0 (+14 more)
+"0x829505E8" = { }  # 4 instructions, built at 0x8233AB3C (+4 more)
+"0x829505F8" = { }  # 4 instructions, built at 0x8233AC98 (+4 more)
+"0x82950608" = { }  # 4 instructions, built at 0x8233ADF8 (+1 more)
+"0x82950618" = { }  # 4 instructions, built at 0x8233AF54 (+2 more)
+"0x82950628" = { }  # 4 instructions, built at 0x82274D78 (+32 more)
+"0x82950638" = { }  # 4 instructions, built at 0x8233A8E8 (+14 more)
+"0x82950648" = { }  # 4 instructions, built at 0x8233AA40 (+7 more)
+"0x82950658" = { }  # 4 instructions, built at 0x8233AB94 (+3 more)
+"0x82950668" = { }  # 4 instructions, built at 0x8233ACEC (+1 more)
+"0x82950678" = { }  # 4 instructions, built at 0x821E21AC (+81 more)
+"0x82950688" = { }  # 4 instructions, built at 0x8227F810 (+18 more)
+"0x82950698" = { }  # 4 instructions, built at 0x8233A940 (+10 more)
+"0x829506A8" = { }  # 4 instructions, built at 0x8233AA90 (+5 more)
+"0x829506B8" = { }  # 4 instructions, built at 0x8233ABEC (+3 more)
+"0x829506C8" = { }  # 4 instructions, built at 0x821EE194 (+84 more)
+"0x829506D8" = { }  # 4 instructions, built at 0x8228CC2C (+19 more)
+"0x829506E8" = { }  # 4 instructions, built at 0x8233A998 (+8 more)
+"0x829506F8" = { }  # 4 instructions, built at 0x8233AAE4 (+6 more)
+"0x82955898" = { }  # 6 instructions, pointer at 0x820ECBDC (+1 more)
+"0x829558B0" = { }  # 6 instructions, pointer at 0x820ECBE8 (+1 more)
+"0x829558C8" = { }  # 6 instructions, pointer at 0x820ECBE4 (+1 more)
+"0x829558E0" = { }  # 10 instructions, pointer at 0x820ECC0C (+1 more)
+"0x82956168" = { }  # 2 instructions, pointer at 0x820ECD28
+"0x82956170" = { }  # 2 instructions, pointer at 0x820ECD00
+"0x82956178" = { }  # 2 instructions, pointer at 0x820ECD24
+"0x82956198" = { }  # 2 instructions, pointer at 0x820ECD20
+"0x829561A0" = { }  # 4 instructions, pointer at 0x820ECDC4
+"0x829561E0" = { }  # 2 instructions, pointer at 0x820ECCE0
+"0x82969D00" = { }  # 6 instructions, pointer at 0x820EE5A8
+"0x82969D18" = { }  # 6 instructions, pointer at 0x820EE5AC
+"0x82977910" = { }  # 6 instructions, pointer at 0x820EFBC0
+"0x82977928" = { }  # 5 instructions, pointer at 0x820EFBC8
+"0x8297B1C0" = { }  # 4 instructions, built at 0x8233AE50 (+1 more)
+"0x8297B1D0" = { }  # 4 instructions, built at 0x8233AD48 (+1 more)
+"0x8297B1E0" = { }  # 4 instructions, built at 0x8233AEA8 (+2 more)
+"0x829FB448" = { }  # 2 instructions, pointer at 0x82120BBC (+4 more)
+"0x829FB450" = { }  # 4 instructions, pointer at 0x82120980 (+1 more)
+"0x829FB750" = { }  # 6 instructions, pointer at 0x82120C50
+"0x829FEDE8" = { }  # 9 in the gap, then the registered tail sub_829FEE0C, pointer at 0x82120AD8 (+4 more)
+"0x829FEE30" = { }  # 7 in the gap, then the registered tail sub_829FEE4C, pointer at 0x82120ACC (+4 more)
+"0x82A03748" = { }  # 2 instructions, pointer at 0x82121C5C (+1 more)
+"0x82A03750" = { }  # 2 instructions, pointer at 0x82121C78
+"0x82A047E0" = { }  # 2 instructions, pointer at 0x82121C68 (+1 more)
+"0x82A059C0" = { }  # 2 instructions, pointer at 0x82121D48
+"0x82A059C8" = { }  # 2 instructions, pointer at 0x82121D80
+"0x82A059D8" = { }  # 2 instructions, pointer at 0x82121D5C
+"0x82A059F0" = { }  # 2 instructions, pointer at 0x82121CB8 (+1 more)
+"0x82A059F8" = { }  # 2 instructions, pointer at 0x82121D4C
+"0x82A05A00" = { }  # 2 instructions, pointer at 0x82121D90
+
+# Code pointers into unclaimed gaps, stored in data (vtables, callback tables) or built in code (lis/addi:
+# callbacks passed at run time), accepted by tools/pointer_fixpoint.py pass 1: the scratch listing fits
+# in the gap (or continues only into a registered function it branches to: "then the registered tail"),
+# ends in a terminator and reads no register that is undefined at a function entry. The comment says
+# where the pointer is stored ("pointer at") or built ("built at", inside the code range).
+"0x829D9F68" = { }  # 6 instructions, built at 0x829D9FC0
+
+
+# Sprungtabelle der Skriptaktionen: 573 Einträge, der Codegenerator hört sonst bei 512 auf und Missionen hängen.
+[[switch_tables]]
+address = 0x8236BBC8
+register = 11
+labels = [0x8236BBCC, 0x823764A4, 0x823764A4, 0x8236D464, 0x8236D488, 0x823764A4, 0x823764A4, 0x8236C5C4, 0x823764A4, 0x823764A4, 0x823764A4, 0x8236D35C, 0x8236BC4C, 0x8236BCA0, 0x8236C778, 0x823764A4, 0x823764A4, 0x8236CD30, 0x8236CEF8, 0x8236D194, 0x8236D220, 0x823764A4, 0x8236D240, 0x8236D4A0, 0x8236D31C, 0x8236D344, 0x8236D254, 0x8236D2BC, 0x8236CCF8, 0x8236D56C, 0x8236C2C8, 0x8236D234, 0x8236BE98, 0x8236BDF8, 0x8236D5D4, 0x8236D60C, 0x8236D790, 0x823764A4, 0x823764A4, 0x8236D8CC, 0x8236D9C4, 0x8236DA14, 0x8236DA80, 0x8236DAD0, 0x8236DB20, 0x8236DB58, 0x8236DBA8, 0x8236DC10, 0x8236DC34, 0x8236DC6C, 0x8236DDAC, 0x8236DDD0, 0x8236E158, 0x8236E17C, 0x823702B4, 0x8236E21C, 0x8236E254, 0x8236E28C, 0x8236E360, 0x8236E398, 0x8236E3D0, 0x8236E420, 0x8236E458, 0x8236E490, 0x8236E508, 0x8236E544, 0x8236E7DC, 0x8236E874, 0x8236E898, 0x8236E8D0, 0x8236E958, 0x8236E998, 0x8236EAE4, 0x8236EB44, 0x8236EB80, 0x8236EBD0, 0x8236EEF0, 0x8236EF58, 0x8236EFFC, 0x8236D470, 0x8236F080, 0x8236F2BC, 0x8236F4B8, 0x8236F534, 0x8236F540, 0x8236F58C, 0x8236F594, 0x8236F59C, 0x8236BC0C, 0x8236F3D0, 0x8236FBE8, 0x8236FD2C, 0x8236FD64, 0x8236FD9C, 0x8236FDD4, 0x8236FE7C, 0x8236FEA0, 0x8236FEC4, 0x8236E5BC, 0x8236E774, 0x8236C9FC, 0x8236FEFC, 0x8236FF1C, 0x8236CA9C, 0x8236CB7C, 0x8236CC5C, 0x823764A4, 0x823764A4, 0x823764A4, 0x823764A4, 0x823764A4, 0x823764A4, 0x823764A4, 0x8236CCDC, 0x8236FF98, 0x8236FFB4, 0x8236FFBC, 0x8237000C, 0x82370060, 0x823700E4, 0x8236F480, 0x823764A4, 0x823764A4, 0x823764A4, 0x823764A4, 0x823764A4, 0x823764A4, 0x82370150, 0x823701B8, 0x82370260, 0x823702D8, 0x82370338, 0x82370408, 0x82370400, 0x82370410, 0x82370460, 0x823704A4, 0x82370584, 0x82370998, 0x8236CCDC, 0x823708FC, 0x82370920, 0x8237095C, 0x8236C4E4, 0x8236C540, 0x823709F8, 0x82370A7C, 0x82370AE4, 0x8236D048, 0x82370B1C, 0x82370BA0, 0x8237147C, 0x823714D0, 0x8237153C, 0x82371560, 0x823715CC, 0x82371650, 0x82371688, 0x823716C8, 0x82371AD0, 0x82371B28, 0x82370C70, 0x82370CE8, 0x82371B80, 0x8236DE08, 0x8236DE70, 0x8236DEC0, 0x8236D0E4, 0x82371C14, 0x82371C3C, 0x82371C64, 0x82371CA4, 0x8236F0F8, 0x8236F134, 0x823764A4, 0x82371CF8, 0x82371D30, 0x82371D68, 0x82371DB4, 0x82371E08, 0x82371E40, 0x8237009C, 0x82371E54, 0x8236F408, 0x8236F444, 0x8236E624, 0x8236E65C, 0x8236E6E8, 0x8237036C, 0x823703CC, 0x82371050, 0x823710E0, 0x82370C24, 0x82370FF0, 0x8236E9F0, 0x8236EA78, 0x8236C1D4, 0x8236F520, 0x8236EA3C, 0x8236C260, 0x8237068C, 0x82372050, 0x823764A4, 0x823764A4, 0x82371170, 0x823711D0, 0x82371230, 0x823712AC, 0x8237130C, 0x82371388, 0x82371400, 0x823720C8, 0x823764A4, 0x8236C0F8, 0x8236C184, 0x8236C3F0, 0x82372100, 0x82372148, 0x8237217C, 0x82372230, 0x8236F1D0, 0x82372338, 0x82372370, 0x8236D494, 0x823723A8, 0x8237246C, 0x8237263C, 0x823726B0, 0x8237273C, 0x823724A4, 0x823724CC, 0x8237251C, 0x8237256C, 0x823725D4, 0x823764A4, 0x82372790, 0x8236EFA8, 0x82372930, 0x8236EFE0, 0x8236EFF4, 0x82370110, 0x82370130, 0x8236F54C, 0x8236F574, 0x82372984, 0x82371D7C, 0x823729C0, 0x8236D458, 0x82371708, 0x82371768, 0x8236E580, 0x823729F8, 0x82372A04, 0x8236D42C, 0x823723E0, 0x82372A44, 0x82372A6C, 0x8236CFD8, 0x82372A8C, 0x82372AA0, 0x82371A2C, 0x82371A74, 0x8236CBEC, 0x8236FF24, 0x8236FF2C, 0x82372AA8, 0x82372AF8, 0x82372B4C, 0x82372BA0, 0x82372BDC, 0x82372C18, 0x823764A4, 0x82372C90, 0x82371BA8, 0x82371BD4, 0x823764A4, 0x823764A4, 0x823764A4, 0x82372CEC, 0x82372D40, 0x82372D94, 0x82372DE8, 0x82372FD4, 0x82373700, 0x82373760, 0x8236CB0C, 0x8236CDF8, 0x82373080, 0x823730D4, 0x82373140, 0x82373190, 0x823731F8, 0x82373244, 0x82373290, 0x823732FC, 0x82373398, 0x82373400, 0x82373454, 0x82372FF8, 0x82373030, 0x82373490, 0x823734C8, 0x82373500, 0x82373538, 0x82373570, 0x823735A8, 0x823735E0, 0x82373618, 0x82373650, 0x823736A8, 0x823764A4, 0x823764A4, 0x8236C5FC, 0x823737A8, 0x8236C440, 0x82373804, 0x82373850, 0x8237389C, 0x823739D0, 0x82370D60, 0x82370DAC, 0x82370DF8, 0x82370E5C, 0x82370EA8, 0x82370F0C, 0x8236F218, 0x8236F260, 0x823717E0, 0x823718D4, 0x82371924, 0x823719C4, 0x8236E4CC, 0x823764A4, 0x823764A4, 0x8236C6A4, 0x8236C6F8, 0x8236C74C, 0x8236C334, 0x823706EC, 0x82370794, 0x8237086C, 0x82373A08, 0x82373A58, 0x8236F630, 0x8236F6C0, 0x8236DFE0, 0x8236E030, 0x8236E068, 0x8236BDC0, 0x823764A4, 0x823764A4, 0x823764A4, 0x82372E3C, 0x82372F30, 0x82372F54, 0x8236E1B4, 0x8236F728, 0x8236F7D4, 0x8236F954, 0x8236F9FC, 0x82373B1C, 0x82373B88, 0x82373C60, 0x82373BDC, 0x82373CE4, 0x8236FF34, 0x8236FF70, 0x8236E0D8, 0x8236DF48, 0x82372EA4, 0x82373E7C, 0x82373EE0, 0x82373F3C, 0x823764A4, 0x82372F78, 0x8236C3A0, 0x82373F50, 0x82373F88, 0x82373FC0, 0x82374010, 0x82374060, 0x823740B4, 0x823740EC, 0x823740F8, 0x82373938, 0x8236D3C4, 0x8236D47C, 0x82373D1C, 0x82374158, 0x823741A0, 0x823741E8, 0x8237421C, 0x82374270, 0x823742C4, 0x823738F0, 0x82374318, 0x82374360, 0x82373A74, 0x82373AC8, 0x82373B00, 0x82373D54, 0x8236CF68, 0x8236F188, 0x823743A8, 0x823743E0, 0x82374418, 0x82374528, 0x82374668, 0x823746A0, 0x823764A4, 0x823764A4, 0x8237472C, 0x8237478C, 0x8236BD08, 0x8236C048, 0x8236BE48, 0x8236DD5C, 0x82371EE0, 0x82371F24, 0x8236CEC0, 0x8236F340, 0x82372268, 0x82372300, 0x8236E694, 0x8236E720, 0x8236BD70, 0x82371F7C, 0x82371FFC, 0x8236FE28, 0x8236FC54, 0x823705FC, 0x82370F70, 0x8236FCC0, 0x82373D8C, 0x82373DC8, 0x82373E04, 0x82373E40, 0x82370508, 0x823747EC, 0x823747F8, 0x8236D60C, 0x82372C54, 0x82374800, 0x82374858, 0x823748B0, 0x82374908, 0x82374960, 0x823749B8, 0x82374A10, 0x82374A68, 0x82374AC0, 0x82374B08, 0x82374B50, 0x8236D920, 0x8236D968, 0x82374C04, 0x82374C28, 0x82374C4C, 0x82374C70, 0x82374CA8, 0x82375068, 0x82375120, 0x82375168, 0x823751B0, 0x823764A4, 0x823764A4, 0x8236D6C4, 0x8236D824, 0x8236D6C4, 0x823751F8, 0x82375250, 0x823752E0, 0x8237537C, 0x823753E4, 0x8237545C, 0x82375490, 0x823754A8, 0x82375558, 0x823755B0, 0x82375620, 0x823764A4, 0x823750C4, 0x823756B4, 0x82375764, 0x823757BC, 0x8237582C, 0x823758C0, 0x82375958, 0x82375994, 0x823759CC, 0x8237020C, 0x82375A04, 0x823746D8, 0x82375A28, 0x82375AF4, 0x82375B54, 0x8236EC2C, 0x8236EC78, 0x8236EE1C, 0x8236EE68, 0x82375BE0, 0x82375C18, 0x8237208C, 0x8236C820, 0x8236C490, 0x8236F8A8, 0x82375C50, 0x82375CC0, 0x82375D48, 0x8236E2DC, 0x82375E00, 0x82375E24, 0x8236E908, 0x8236F3A8, 0x82375DA4, 0x82374D10, 0x82374D94, 0x82374DFC, 0x82374E50, 0x82374E88, 0x82374EF0, 0x82375E48, 0x82375E6C, 0x82374F28, 0x82374F90, 0x82374FF8, 0x82375030, 0x82372880, 0x82375E9C, 0x82374B98, 0x82374BE0, 0x8236C8A4, 0x8236C964, 0x82375EE4, 0x82375F5C, 0x82375FB8, 0x82376018, 0x82375420, 0x8237608C, 0x82376128, 0x8237614C, 0x8236BF68, 0x8236DCDC, 0x8236FACC, 0x8236FB04, 0x8236FB14, 0x8236FB80, 0x82371868, 0x82375F20, 0x82376194, 0x823761CC, 0x823758F8, 0x823745B0, 0x82374488, 0x8237621C, 0x8236FB34, 0x8236FB70, 0x8237566C, 0x82375878, 0x82375500, 0x8237570C, 0x8237626C, 0x82376294, 0x8236FF0C, 0x8236FB90, 0x8236FBBC, 0x823762B8, 0x8237632C, 0x82376374, 0x8236ED00, 0x8236ED70, 0x823763BC, 0x8237643C]

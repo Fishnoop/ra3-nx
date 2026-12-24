@@ -1,0 +1,1 @@
+cd /root/w/xbox360-nx && cmake -S ra3_nvk -B ra3_nvk/out -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=$PWD/tools/switch/cmake/switch-devkitA64.cmake -DREXSDK_DIR=/root/w/sdk-nvk -DREXGLUE_SWITCH_NVK_SDK=/root/w/mesa-sdk/opt/devkitpro/portlibs/switch -DRA3_ROMFS=/root/w/ra3sh/romfs

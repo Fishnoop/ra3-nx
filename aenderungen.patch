@@ -1,0 +1,77 @@
+diff --git a/tools/pointer_fixpoint.py b/tools/pointer_fixpoint.py
+index 4866266..03cf74f 100644
+--- a/tools/pointer_fixpoint.py
++++ b/tools/pointer_fixpoint.py
+@@ -101,7 +101,9 @@ def built_addresses(image, lo, hi):
+         if x >> 26 != 15 or (x >> 16) & 31:  # lis rX,imm is addis rX,0,imm
+             continue
+         rx, upper = (x >> 21) & 31, (x & 0xFFFF) << 16
+-        for k in range(1, 9):
++        for k in range(1, 65):
++            if off + 4 * k + 4 > hi - IMAGE_BASE:
++                break
+             y = struct.unpack_from('>I', image, off + 4 * k)[0]
+             op, rt, ra, imm = y >> 26, (y >> 21) & 31, (y >> 16) & 31, y & 0xFFFF
+             if op in (14, 24) and ra == rx:  # addi / ori from rX
+@@ -110,6 +112,9 @@ def built_addresses(image, lo, hi):
+                 if rt == rx:
+                     break
+                 continue
++            # A call (bl) keeps r14-r31, so tables built around calls are followed too.
++            if op == 18 and y & 1 and rx >= 14:
++                continue
+             if op == 18 or (op == 19 and (y >> 1) & 0x3FF in (16, 528)):  # b/bl/blr/bctr: end of the sequence
+                 break
+             if rt == rx and op not in (36, 37, 38, 44, 45, 47, 54, 55):  # rX written (stores only read rt)
+@@ -164,6 +169,10 @@ def function_starts():
+     for path in glob.glob(os.path.join(GEN, '*recomp*.cpp')):
+         for m in re.finditer(r'^DEFINE_REX_FUNC\(sub_([0-9A-F]+)\)', open(path, errors='replace').read(), re.M):
+             starts.add(int(m.group(1), 16))
++    # Import thunks are function starts too: a one-instruction `b <import>` is a real function.
++    init = open(os.path.join(GEN, PROJECT + '_init.cpp'), errors='replace').read()
++    for m in re.finditer(r'0x([0-9A-Fa-f]{8}), *__imp__(?!sub_)', init):
++        starts.add(int(m.group(1), 16))
+     return starts
+ 
+ 
+@@ -309,7 +318,7 @@ def main():
+     image = open(a.image, 'rb').read()
+     lo, hi = code_range()
+     CODE_LO, CODE_HI = lo, hi
+-    print(f'code range {lo:08X}-{hi:08X}, rexglue {rexglue}')
++    print(len(function_starts()), 'starts'); print(f'code range {lo:08X}-{hi:08X}, rexglue {rexglue}')
+     examined = set()
+     for n in range(1, 20):
+         d = os.path.join(a.scratch, f'pass{n}')
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 4cac0f5..9b47cef 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -39,8 +39,13 @@ option(REXGLUE_SWITCH_DEKO3D               "Switch: title-provided deko3d render
+ # Vulkan: Cross-platform, ON by default on Linux, OFF by default on Windows.
+ if(REXGLUE_PLATFORM_SWITCH)
+     # deko3d is the renderer; the title provides it. No desktop backend.
++    # Without it, Vulkan through the static NVK driver (REXGLUE_SWITCH_NVK_SDK).
+     set(REXGLUE_USE_D3D12 OFF)
+-    set(REXGLUE_USE_VULKAN OFF)
++    if(REXGLUE_SWITCH_DEKO3D)
++        set(REXGLUE_USE_VULKAN OFF)
++    else()
++        set(REXGLUE_USE_VULKAN ON)
++    endif()
+ elseif(WIN32)
+     option(REXGLUE_USE_D3D12  "Enable D3D12 graphics backend" ON)
+     option(REXGLUE_USE_VULKAN "Enable Vulkan graphics backend" OFF)
+diff --git a/src/kernel/CMakeLists.txt b/src/kernel/CMakeLists.txt
+index 984b97d..977cf34 100644
+--- a/src/kernel/CMakeLists.txt
++++ b/src/kernel/CMakeLists.txt
+@@ -50,7 +50,7 @@ set(REXKERNEL_SOURCES
+     xboxkrnl/xboxkrnl_rtl.cpp
+     xboxkrnl/xboxkrnl_strings.cpp
+     xboxkrnl/xboxkrnl_threading.cpp
+-    # xboxkrnl/xboxkrnl_usbcam.cpp  # TODO: lol eventually.
++    xboxkrnl/xboxkrnl_usbcam.cpp
+     xboxkrnl/xboxkrnl_video.cpp
+     xboxkrnl/xboxkrnl_xconfig.cpp
+     xboxkrnl/xboxkrnl_audio.cpp
