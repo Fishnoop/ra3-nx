@@ -46,3 +46,8 @@ Ab Testbuild 17
   keyboard_text (antwortet am PC auf jede Tastaturabfrage). Testhost: Datei /tmp/nodraw zeichnet nur jedes 60. Bild.
   Name beim Speichern: src/ra3_spielstand.cpp ersetzt sub_822201E0 und sub_822221F8. Nach jedem Codegen auch für
   822201E0 __imp__sub_X(ctx, base); zu sub_X(ctx, base); machen (steht in ra3_recomp.107.cpp).
+
+Ab Testbuild 18
+  LoadShader(): feste Tabelle statt einer Map nach Adresse. Das Spiel schickt die Shader in den Befehlspuffern
+  (IM_LOAD_IMMEDIATE), die Adresse ist also fast jedes Bild neu; die Map lief bis std::bad_alloc voll (Testbuild 16 und 17 auf der Switch).
+  Zeile "[nx] memory:" in deko3d.log: belegter Speicher einmal pro Minute.

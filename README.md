@@ -8,19 +8,19 @@ deko3D.
 > `default.xex` and tested with the German disc files. Other regions or languages may not work, because
 > the code addresses in this project match that executable.
 
-**No game data is included, and no ready-made NRO.** Everyone needs their own German Xbox 360 copy of the game, both to build
+**This repository contains no game data and no NRO.** Everyone needs their own German Xbox 360 copy of the game, both to build
 the NRO and to play.
 
 ## Status
 
-Current release: 1.0.0, 24 December 2026. It matches test build 17 (0.17.0 in the source).
+Current release: 1.0.1, 24 December 2026. It matches test build 18 (0.18.0 in the source). See [CHANGELOG.md](CHANGELOG.md).
 
 | | |
 |---|---|
 | Tutorial and skirmish | Playable |
-| Frame rate | 30 FPS without overclocking, measured on a Switch with test build 16. The game itself caps battles at 30 FPS |
-| Resolution | 1280x720, or 1920x1080 when docked (new in build 17) |
-| Not yet tested on a real Switch | New in build 17: 1080p mode, profile selection, on-screen keyboard for save names |
+| Frame rate | 720p: 30 FPS without overclocking (test build 16). 1080p: about 27 FPS (test build 17). Both measured on a Switch. The game itself caps battles at 30 FPS |
+| Resolution | 1280x720, or 1920x1080 when docked |
+| Not yet confirmed on a real Switch | The crash fix in 1.0.1 over a long session, profile names, on-screen keyboard for save names |
 
 Known issues:
 
@@ -38,8 +38,7 @@ Custom firmware is against Nintendo's terms, and a console that uses it can be b
 
 ## Getting the NRO
 
-There is no download. The NRO contains code and shaders translated from the game, so it may not be published here. You have
-to build it from your own German Xbox 360 copy (see [Building from source](#building-from-source)).
+The NRO is not part of this repository, because it contains code and shaders translated from the game. You have to build it from your own German Xbox 360 copy (see [Building from source](#building-from-source)).
 
 ## Installation
 
@@ -87,6 +86,7 @@ same saved games.
 | Problem | What to do |
 |---|---|
 | A message says there is not enough memory, or the game closes at the start | Open the Homebrew Menu by holding R while starting an installed game, not through the Album |
+| The game crashes after 20 to 45 minutes | Fixed in 1.0.1 (test build 18), see [CHANGELOG.md](CHANGELOG.md) |
 | Game files are not found | Check that `default.xex` is at `/switch/ra3-nx/game/default.xex` |
 | The game no longer starts after a change of settings | Set `ra3_grafik = "any"` in `ra3.toml`, or delete `ra3.toml` to go back to the defaults |
 | Wrong picture in battle | Create an empty file named `resolvecopy` (no extension) in `/switch/ra3-nx/` |
