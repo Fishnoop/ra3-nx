@@ -13,7 +13,7 @@ the NRO and to play.
 
 ## Status
 
-Current version: test build 17 (0.17.0), 24 December 2026.
+Current release: 1.0.0, 24 December 2026. It matches test build 17 (0.17.0 in the source).
 
 | | |
 |---|---|
