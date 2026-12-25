@@ -1,6 +1,6 @@
 diff -ruN b/cmake/rexglue_switch.cmake n/cmake/rexglue_switch.cmake
 --- b/cmake/rexglue_switch.cmake	2026-10-30 07:11:50.000000000 +0000
-+++ n/cmake/rexglue_switch.cmake	2026-12-24 09:40:52.603632260 +0000
++++ n/cmake/rexglue_switch.cmake	2026-12-24 08:55:16.320905185 +0000
 @@ -42,6 +42,22 @@
  # instead; the NVIDIA CUBIN parser that uses libelf never runs on Switch.
  # Listed twice for archive rescanning, as the Mesa config does without
@@ -26,7 +26,7 @@ diff -ruN b/cmake/rexglue_switch.cmake n/cmake/rexglue_switch.cmake
  # source added to a target of that directory. Linked as an OBJECT library, the
 diff -ruN b/include/rex/graphics/pipeline/texture/cache.h n/include/rex/graphics/pipeline/texture/cache.h
 --- b/include/rex/graphics/pipeline/texture/cache.h	2026-10-30 07:11:50.000000000 +0000
-+++ n/include/rex/graphics/pipeline/texture/cache.h	2026-12-24 09:40:52.609579150 +0000
++++ n/include/rex/graphics/pipeline/texture/cache.h	2026-12-23 16:14:24.683871268 +0000
 @@ -248,6 +248,14 @@
      }
  
@@ -60,7 +60,7 @@ diff -ruN b/include/rex/graphics/pipeline/texture/cache.h n/include/rex/graphics
    // done outside this function, the implementation just needs to load the data
 diff -ruN b/include/rex/graphics/shared_memory.h n/include/rex/graphics/shared_memory.h
 --- b/include/rex/graphics/shared_memory.h	2026-10-30 07:11:50.000000000 +0000
-+++ n/include/rex/graphics/shared_memory.h	2026-12-24 09:40:52.609050353 +0000
++++ n/include/rex/graphics/shared_memory.h	2026-12-23 18:52:20.069002053 +0000
 @@ -95,6 +95,9 @@
    // regions in those pages.
    void RangeWrittenByGpu(uint32_t start, uint32_t length);
@@ -94,7 +94,7 @@ diff -ruN b/include/rex/graphics/shared_memory.h n/include/rex/graphics/shared_m
  
 diff -ruN b/include/rex/graphics/vulkan/command_processor.h n/include/rex/graphics/vulkan/command_processor.h
 --- b/include/rex/graphics/vulkan/command_processor.h	2026-10-30 07:11:50.000000000 +0000
-+++ n/include/rex/graphics/vulkan/command_processor.h	2026-12-24 09:40:52.609307587 +0000
++++ n/include/rex/graphics/vulkan/command_processor.h	2026-12-23 18:52:20.073211453 +0000
 @@ -149,6 +149,11 @@
      assert_true(submission_open_);
      return deferred_command_buffer_;
@@ -130,7 +130,7 @@ diff -ruN b/include/rex/graphics/vulkan/command_processor.h n/include/rex/graphi
    std::vector<SparseBufferBind> sparse_buffer_binds_;
 diff -ruN b/include/rex/graphics/vulkan/deferred_command_buffer.h n/include/rex/graphics/vulkan/deferred_command_buffer.h
 --- b/include/rex/graphics/vulkan/deferred_command_buffer.h	2026-10-30 07:11:50.000000000 +0000
-+++ n/include/rex/graphics/vulkan/deferred_command_buffer.h	2026-12-24 09:40:52.609327567 +0000
++++ n/include/rex/graphics/vulkan/deferred_command_buffer.h	2026-12-23 18:52:20.079164839 +0000
 @@ -29,7 +29,9 @@
                          size_t initial_size_bytes = 1024 * 1024);
  
@@ -191,7 +191,7 @@ diff -ruN b/include/rex/graphics/vulkan/deferred_command_buffer.h n/include/rex/
      VkFramebuffer framebuffer;
 diff -ruN b/include/rex/graphics/vulkan/render_target_cache.h n/include/rex/graphics/vulkan/render_target_cache.h
 --- b/include/rex/graphics/vulkan/render_target_cache.h	2026-10-30 07:11:50.000000000 +0000
-+++ n/include/rex/graphics/vulkan/render_target_cache.h	2026-12-24 09:40:52.609238490 +0000
++++ n/include/rex/graphics/vulkan/render_target_cache.h	2026-12-23 17:01:08.229380523 +0000
 @@ -109,6 +109,32 @@
                 VulkanTextureCache& texture_cache, uint32_t& written_address_out,
                 uint32_t& written_length_out);
@@ -236,7 +236,7 @@ diff -ruN b/include/rex/graphics/vulkan/render_target_cache.h n/include/rex/grap
    std::vector<TransferInvocation> current_transfer_invocations_;
 diff -ruN b/include/rex/graphics/vulkan/shared_memory.h n/include/rex/graphics/vulkan/shared_memory.h
 --- b/include/rex/graphics/vulkan/shared_memory.h	2026-10-30 07:11:50.000000000 +0000
-+++ n/include/rex/graphics/vulkan/shared_memory.h	2026-12-24 09:40:52.609227018 +0000
++++ n/include/rex/graphics/vulkan/shared_memory.h	2026-12-23 18:52:20.071269751 +0000
 @@ -33,6 +33,7 @@
    void Shutdown(bool from_destructor = false);
  
@@ -267,7 +267,7 @@ diff -ruN b/include/rex/graphics/vulkan/shared_memory.h n/include/rex/graphics/v
  }  // namespace rex::graphics::vulkan
 diff -ruN b/include/rex/kernel/xam/private.h n/include/rex/kernel/xam/private.h
 --- b/include/rex/kernel/xam/private.h	2026-10-30 07:11:50.000000000 +0000
-+++ n/include/rex/kernel/xam/private.h	2026-12-24 09:40:52.606424973 +0000
++++ n/include/rex/kernel/xam/private.h	2026-12-24 09:18:41.662074827 +0000
 @@ -10,6 +10,8 @@
   * @modified    Tom Clay, 2026 - Adapted for ReXGlue runtime
   */
@@ -290,9 +290,21 @@ diff -ruN b/include/rex/kernel/xam/private.h n/include/rex/kernel/xam/private.h
  rex::runtime::Export* RegisterExport_xam(rex::runtime::Export* export_entry);
  
  // Registration functions, one per file.
+diff -ruN b/include/rex/logging/api.h n/include/rex/logging/api.h
+--- b/include/rex/logging/api.h	2026-10-30 07:11:50.000000000 +0000
++++ n/include/rex/logging/api.h	2026-12-25 19:19:06.104941954 +0000
+@@ -21,6 +21,8 @@
+ // Logging CVAR declarations (defined in logging.cpp)
+ REXCVAR_DECLARE(std::string, log_level);
+ REXCVAR_DECLARE(std::string, log_file);
++REXCVAR_DECLARE(bool, log_enabled);
++REXCVAR_DECLARE(bool, log_single_file);
+ REXCVAR_DECLARE(bool, log_verbose);
+ REXCVAR_DECLARE(bool, log_noisy);
+ REXCVAR_DECLARE(int32_t, log_flush_interval);
 diff -ruN b/include/rex/ppc/context.h n/include/rex/ppc/context.h
 --- b/include/rex/ppc/context.h	2026-10-30 07:11:50.000000000 +0000
-+++ n/include/rex/ppc/context.h	2026-12-24 09:40:52.607401410 +0000
++++ n/include/rex/ppc/context.h	2026-12-24 00:02:31.566899972 +0000
 @@ -228,6 +228,10 @@
      }
    }
@@ -306,7 +318,7 @@ diff -ruN b/include/rex/ppc/context.h n/include/rex/ppc/context.h
      Platform::InitHostExceptions(csr);
 diff -ruN b/include/rex/rex_app.h n/include/rex/rex_app.h
 --- b/include/rex/rex_app.h	2026-10-30 07:11:50.000000000 +0000
-+++ n/include/rex/rex_app.h	2026-12-24 09:40:52.605394028 +0000
++++ n/include/rex/rex_app.h	2026-12-23 17:46:16.951998175 +0000
 @@ -107,6 +107,11 @@
    /// Called after ImGui drawer is created. Add custom dialogs here.
    virtual void OnCreateDialogs(ui::ImGuiDrawer* drawer) { (void)drawer; }
@@ -321,7 +333,7 @@ diff -ruN b/include/rex/rex_app.h n/include/rex/rex_app.h
  
 diff -ruN b/include/rex/ui/imgui_dialog.h n/include/rex/ui/imgui_dialog.h
 --- b/include/rex/ui/imgui_dialog.h	2026-10-30 07:11:50.000000000 +0000
-+++ n/include/rex/ui/imgui_dialog.h	2026-12-24 09:40:52.605297116 +0000
++++ n/include/rex/ui/imgui_dialog.h	2026-12-23 18:52:20.080450767 +0000
 @@ -39,6 +39,9 @@
  
    void Draw();
@@ -334,7 +346,7 @@ diff -ruN b/include/rex/ui/imgui_dialog.h n/include/rex/ui/imgui_dialog.h
  
 diff -ruN b/include/rex/ui/switch_keyboard.h n/include/rex/ui/switch_keyboard.h
 --- b/include/rex/ui/switch_keyboard.h	1970-01-01 00:00:00.000000000 +0000
-+++ n/include/rex/ui/switch_keyboard.h	2026-12-24 09:40:52.605306240 +0000
++++ n/include/rex/ui/switch_keyboard.h	2026-12-24 08:53:03.912812208 +0000
 @@ -0,0 +1,17 @@
 +/* Red Alert 3 for the Switch: the console's on-screen keyboard and its user profiles. See switch_keyboard.cpp. */
 +#pragma once
@@ -355,7 +367,7 @@ diff -ruN b/include/rex/ui/switch_keyboard.h n/include/rex/ui/switch_keyboard.h
 +}  // namespace rex::ui
 diff -ruN b/include/rex/ui/vulkan/api.h n/include/rex/ui/vulkan/api.h
 --- b/include/rex/ui/vulkan/api.h	2026-10-30 07:11:50.000000000 +0000
-+++ n/include/rex/ui/vulkan/api.h	2026-12-24 09:40:52.604593294 +0000
++++ n/include/rex/ui/vulkan/api.h	2026-12-23 14:23:04.429582432 +0000
 @@ -63,6 +63,20 @@
  #endif
  #endif
@@ -379,7 +391,7 @@ diff -ruN b/include/rex/ui/vulkan/api.h n/include/rex/ui/vulkan/api.h
  #include <vulkan/vulkan_to_string.hpp>
 diff -ruN b/include/rex/ui/vulkan/device.h n/include/rex/ui/vulkan/device.h
 --- b/include/rex/ui/vulkan/device.h	2026-10-30 07:11:50.000000000 +0000
-+++ n/include/rex/ui/vulkan/device.h	2026-12-24 09:40:52.604470368 +0000
++++ n/include/rex/ui/vulkan/device.h	2026-12-23 14:23:04.429660950 +0000
 @@ -16,6 +16,11 @@
  
  #include <rex/ui/vulkan/instance.h>
@@ -441,7 +453,7 @@ diff -ruN b/include/rex/ui/vulkan/device.h n/include/rex/ui/vulkan/device.h
    const Extensions& extensions() const { return extensions_; }
 diff -ruN b/include/rex/ui/vulkan/functions/device_1_0.inc n/include/rex/ui/vulkan/functions/device_1_0.inc
 --- b/include/rex/ui/vulkan/functions/device_1_0.inc	2026-10-30 07:11:50.000000000 +0000
-+++ n/include/rex/ui/vulkan/functions/device_1_0.inc	2026-12-24 09:40:52.604822413 +0000
++++ n/include/rex/ui/vulkan/functions/device_1_0.inc	2026-12-23 18:43:56.518596247 +0000
 @@ -44,7 +44,9 @@
  XE_UI_VULKAN_FUNCTION(vkCreateImage)
  XE_UI_VULKAN_FUNCTION(vkCreateImageView)
@@ -454,13 +466,13 @@ diff -ruN b/include/rex/ui/vulkan/functions/device_1_0.inc n/include/rex/ui/vulk
  XE_UI_VULKAN_FUNCTION(vkCreateSemaphore)
 diff -ruN b/include/rex/ui/vulkan/functions/instance_nn_vi_surface.inc n/include/rex/ui/vulkan/functions/instance_nn_vi_surface.inc
 --- b/include/rex/ui/vulkan/functions/instance_nn_vi_surface.inc	1970-01-01 00:00:00.000000000 +0000
-+++ n/include/rex/ui/vulkan/functions/instance_nn_vi_surface.inc	2026-12-24 09:40:52.604809957 +0000
++++ n/include/rex/ui/vulkan/functions/instance_nn_vi_surface.inc	2026-12-23 14:23:04.430388359 +0000
 @@ -0,0 +1,2 @@
 +// VK_NN_vi_surface functions used in ReXGlue.
 +XE_UI_VULKAN_FUNCTION(vkCreateViSurfaceNN)
 diff -ruN b/include/rex/ui/vulkan/instance.h n/include/rex/ui/vulkan/instance.h
 --- b/include/rex/ui/vulkan/instance.h	2026-10-30 07:11:50.000000000 +0000
-+++ n/include/rex/ui/vulkan/instance.h	2026-12-24 09:40:52.604503027 +0000
++++ n/include/rex/ui/vulkan/instance.h	2026-12-23 14:23:04.430432649 +0000
 @@ -75,6 +75,10 @@
  #ifdef VK_USE_PLATFORM_METAL_EXT
  #include <rex/ui/vulkan/functions/instance_ext_metal_surface.inc>
@@ -484,7 +496,7 @@ diff -ruN b/include/rex/ui/vulkan/instance.h n/include/rex/ui/vulkan/instance.h
  #endif
 diff -ruN b/include/rex/ui/vulkan/presenter.h n/include/rex/ui/vulkan/presenter.h
 --- b/include/rex/ui/vulkan/presenter.h	2026-10-30 07:11:50.000000000 +0000
-+++ n/include/rex/ui/vulkan/presenter.h	2026-12-24 09:40:52.604530174 +0000
++++ n/include/rex/ui/vulkan/presenter.h	2026-12-23 14:23:04.430479878 +0000
 @@ -12,6 +12,7 @@
  
  #include <algorithm>
@@ -602,7 +614,7 @@ diff -ruN b/include/rex/ui/vulkan/presenter.h n/include/rex/ui/vulkan/presenter.
    // drawers (accessible from the UI thread only, at any time).
 diff -ruN b/src/core/guest_memory_switch.cpp n/src/core/guest_memory_switch.cpp
 --- b/src/core/guest_memory_switch.cpp	2026-10-30 07:11:50.000000000 +0000
-+++ n/src/core/guest_memory_switch.cpp	2026-12-24 09:40:52.617245177 +0000
++++ n/src/core/guest_memory_switch.cpp	2026-12-23 16:12:47.221370807 +0000
 @@ -478,8 +478,14 @@
      std::lock_guard<std::mutex> lock(s.mutex);
      if (!s.base) return false;
@@ -631,9 +643,94 @@ diff -ruN b/src/core/guest_memory_switch.cpp n/src/core/guest_memory_switch.cpp
              ++it;
          }
      }
+diff -ruN b/src/core/logging.cpp n/src/core/logging.cpp
+--- b/src/core/logging.cpp	2026-10-30 07:11:50.000000000 +0000
++++ n/src/core/logging.cpp	2026-12-25 19:19:06.103842262 +0000
+@@ -40,6 +40,13 @@
+ 
+ REXCVAR_DEFINE_STRING(log_file, "", "Log", "Log file path (empty = auto sequential naming)");
+ 
++REXCVAR_DEFINE_BOOL(log_enabled, true, "Log", "Write log files (off: nothing is logged, only crash reports are written)")
++    .lifecycle(rex::cvar::Lifecycle::kInitOnly);
++
++REXCVAR_DEFINE_BOOL(log_single_file, false, "Log",
++                    "One log file per program, overwritten on every start; the previous one is kept as <name>_vorher.log")
++    .lifecycle(rex::cvar::Lifecycle::kInitOnly);
++
+ REXCVAR_DEFINE_BOOL(log_verbose, false, "Log", "Enable verbose logging (sets level to trace)")
+     .debug_only();
+ 
+@@ -147,6 +154,31 @@
+   return logs_dir / fmt::format("{}_{:03d}.log", app_name, max_seq + 1);
+ }
+ 
++// log_single_file: <app>.log, after moving the last one to <app>_vorher.log. The numbered files of earlier versions
++// (<app>_NNN.log) are removed.
++std::filesystem::path SingleLogPath(const std::filesystem::path& logs_dir, std::string_view app_name) {
++  std::error_code ec;
++  std::filesystem::create_directories(logs_dir, ec);
++  const std::string prefix = std::string(app_name) + "_";
++  std::vector<std::filesystem::path> numbered;
++  for (const auto& entry : std::filesystem::directory_iterator(logs_dir, ec)) {
++    const auto stem = entry.path().stem().string();
++    if (entry.path().extension() == ".log" && stem.size() > prefix.size() && stem.starts_with(prefix) &&
++        stem.find_first_not_of("0123456789", prefix.size()) == std::string::npos) {
++      numbered.push_back(entry.path());
++    }
++  }
++  for (const auto& path : numbered) std::filesystem::remove(path, ec);
++  const auto path = logs_dir / (std::string(app_name) + ".log");
++  const auto last = logs_dir / (std::string(app_name) + "_vorher.log");
++  if (std::filesystem::exists(path, ec)) {
++    std::filesystem::remove(last, ec);  // the SD card's file system does not rename over an existing file
++    std::filesystem::rename(path, last, ec);
++    if (ec) std::filesystem::remove(path, ec);
++  }
++  return path;
++}
++
+ std::vector<spdlog::sink_ptr> BuildDefaultSinks() {
+   std::vector<spdlog::sink_ptr> sinks;
+   if (g_early_sink)
+@@ -257,6 +289,10 @@
+   }
+ 
+   g_config = config;
++  if (!REXCVAR_GET(log_enabled)) {
++    g_config.default_level = spdlog::level::off;
++    g_config.category_levels.clear();
++  }
+ 
+   // Early sink handling:
+   //   Windows: the early msvc_sink is the persistent debug channel for GUI
+@@ -283,17 +319,21 @@
+ 
+   // File sink (rotating) with sequential naming fallback
+   std::string resolved_path;
+-  if (config.log_file) {
++  if (!REXCVAR_GET(log_enabled)) {
++    // no file
++  } else if (config.log_file) {
+     resolved_path = config.log_file;
+   } else if (!config.app_name.empty()) {
+     auto log_dir = config.log_dir.empty() ? std::filesystem::current_path() / "logs"
+                                           : std::filesystem::path(config.log_dir);
+-    resolved_path = NextSequentialLogPath(log_dir, config.app_name).string();
++    resolved_path = (REXCVAR_GET(log_single_file) ? SingleLogPath(log_dir, config.app_name)
++                                                  : NextSequentialLogPath(log_dir, config.app_name))
++                        .string();
+   }
+   if (!resolved_path.empty()) {
+     auto sink = std::make_shared<spdlog::sinks::rotating_file_sink_mt>(
+         resolved_path, static_cast<size_t>(REXCVAR_GET(log_max_file_size_mb)) * 1024 * 1024,
+-        static_cast<size_t>(REXCVAR_GET(log_max_files)), false);
++        REXCVAR_GET(log_single_file) ? size_t(1) : static_cast<size_t>(REXCVAR_GET(log_max_files)), false);
+     sink->set_level(spdlog::level::trace);
+     sink->set_pattern(config.file_pattern);
+     g_file_sink = sink;
 diff -ruN b/src/graphics/CMakeLists.txt n/src/graphics/CMakeLists.txt
 --- b/src/graphics/CMakeLists.txt	2026-10-30 07:11:50.000000000 +0000
-+++ n/src/graphics/CMakeLists.txt	2026-12-24 09:40:52.619450467 +0000
++++ n/src/graphics/CMakeLists.txt	2026-12-23 20:18:28.300212080 +0000
 @@ -96,6 +96,9 @@
          ${REXGPU_XENOS_D3D12_SOURCES})
  endif()
@@ -646,7 +743,7 @@ diff -ruN b/src/graphics/CMakeLists.txt n/src/graphics/CMakeLists.txt
      # directly); a NRO cannot load plugins at run time.
 diff -ruN b/src/graphics/command_processor.cpp n/src/graphics/command_processor.cpp
 --- b/src/graphics/command_processor.cpp	2026-10-30 07:11:50.000000000 +0000
-+++ n/src/graphics/command_processor.cpp	2026-12-24 09:40:52.619461779 +0000
++++ n/src/graphics/command_processor.cpp	2026-12-23 23:31:19.305405903 +0000
 @@ -352,6 +352,12 @@
    return it != extended_register_values_.end() ? it->second : 0;
  }
@@ -686,7 +783,7 @@ diff -ruN b/src/graphics/command_processor.cpp n/src/graphics/command_processor.
          ReturnFromWait();
 diff -ruN b/src/graphics/pipeline/shader/spirv_translator.cpp n/src/graphics/pipeline/shader/spirv_translator.cpp
 --- b/src/graphics/pipeline/shader/spirv_translator.cpp	2026-10-30 07:11:50.000000000 +0000
-+++ n/src/graphics/pipeline/shader/spirv_translator.cpp	2026-12-24 09:40:52.619036324 +0000
++++ n/src/graphics/pipeline/shader/spirv_translator.cpp	2026-12-23 19:57:03.984728343 +0000
 @@ -3493,6 +3493,11 @@
      index = builder_->createBinOp(spv::OpIAdd, type_int_, index,
                                    builder_->makeIntConstant(int(storage_index)));
@@ -723,7 +820,7 @@ diff -ruN b/src/graphics/pipeline/shader/spirv_translator.cpp n/src/graphics/pip
      // The only SSBO struct member.
 diff -ruN b/src/graphics/pipeline/texture/cache.cpp n/src/graphics/pipeline/texture/cache.cpp
 --- b/src/graphics/pipeline/texture/cache.cpp	2026-10-30 07:11:50.000000000 +0000
-+++ n/src/graphics/pipeline/texture/cache.cpp	2026-12-24 09:40:52.619417713 +0000
++++ n/src/graphics/pipeline/texture/cache.cpp	2026-12-23 16:14:24.679932727 +0000
 @@ -13,7 +13,10 @@
  #include <cstdint>
  #include <utility>
@@ -875,7 +972,7 @@ diff -ruN b/src/graphics/pipeline/texture/cache.cpp n/src/graphics/pipeline/text
    COUNT_profile_set("gpu/texture_cache/request_textures_pending_range_count",
 diff -ruN b/src/graphics/plugin_main.cpp n/src/graphics/plugin_main.cpp
 --- b/src/graphics/plugin_main.cpp	2026-10-30 07:11:50.000000000 +0000
-+++ n/src/graphics/plugin_main.cpp	2026-12-24 09:40:52.619490974 +0000
++++ n/src/graphics/plugin_main.cpp	2026-12-23 20:18:28.301055191 +0000
 @@ -9,6 +9,7 @@
   *              See LICENSE file in the project root for full license text.
   */
@@ -906,7 +1003,7 @@ diff -ruN b/src/graphics/plugin_main.cpp n/src/graphics/plugin_main.cpp
  }
 diff -ruN b/src/graphics/shared_memory.cpp n/src/graphics/shared_memory.cpp
 --- b/src/graphics/shared_memory.cpp	2026-10-30 07:11:50.000000000 +0000
-+++ n/src/graphics/shared_memory.cpp	2026-12-24 09:40:52.617506776 +0000
++++ n/src/graphics/shared_memory.cpp	2026-12-23 18:52:20.070540848 +0000
 @@ -10,6 +10,7 @@
   */
  
@@ -951,7 +1048,7 @@ diff -ruN b/src/graphics/shared_memory.cpp n/src/graphics/shared_memory.cpp
  bool SharedMemory::RequestRange(uint32_t start, uint32_t length) {
 diff -ruN b/src/graphics/vulkan/command_processor.cpp n/src/graphics/vulkan/command_processor.cpp
 --- b/src/graphics/vulkan/command_processor.cpp	2026-10-30 07:11:50.000000000 +0000
-+++ n/src/graphics/vulkan/command_processor.cpp	2026-12-24 09:40:52.618463667 +0000
++++ n/src/graphics/vulkan/command_processor.cpp	2026-12-23 18:52:26.758399837 +0000
 @@ -46,6 +46,14 @@
  #include <rex/ui/vulkan/presenter.h>
  #include <rex/ui/vulkan/util.h>
@@ -1450,7 +1547,7 @@ diff -ruN b/src/graphics/vulkan/command_processor.cpp n/src/graphics/vulkan/comm
      if (submit_result != VK_SUCCESS) {
 diff -ruN b/src/graphics/vulkan/deferred_command_buffer.cpp n/src/graphics/vulkan/deferred_command_buffer.cpp
 --- b/src/graphics/vulkan/deferred_command_buffer.cpp	2026-10-30 07:11:50.000000000 +0000
-+++ n/src/graphics/vulkan/deferred_command_buffer.cpp	2026-12-24 09:40:52.618658962 +0000
++++ n/src/graphics/vulkan/deferred_command_buffer.cpp	2026-12-23 19:46:23.747315080 +0000
 @@ -9,19 +9,232 @@
   * @modified    Tom Clay, 2026 - Adapted for ReXGlue runtime
   */
@@ -1725,7 +1822,7 @@ diff -ruN b/src/graphics/vulkan/deferred_command_buffer.cpp n/src/graphics/vulka
  void DeferredCommandBuffer::CmdVkPipelineBarrier(
 diff -ruN b/src/graphics/vulkan/pipeline_cache.cpp n/src/graphics/vulkan/pipeline_cache.cpp
 --- b/src/graphics/vulkan/pipeline_cache.cpp	2026-10-30 07:11:50.000000000 +0000
-+++ n/src/graphics/vulkan/pipeline_cache.cpp	2026-12-24 09:40:52.618593269 +0000
++++ n/src/graphics/vulkan/pipeline_cache.cpp	2026-12-23 14:23:04.434438375 +0000
 @@ -49,6 +49,10 @@
  #include <rex/types.h>
  #include <rex/ui/vulkan/util.h>
@@ -1803,7 +1900,7 @@ diff -ruN b/src/graphics/vulkan/pipeline_cache.cpp n/src/graphics/vulkan/pipelin
    std::memset(&shader_header, 0, sizeof(shader_header));
 diff -ruN b/src/graphics/vulkan/primitive_processor.cpp n/src/graphics/vulkan/primitive_processor.cpp
 --- b/src/graphics/vulkan/primitive_processor.cpp	2026-10-30 07:11:50.000000000 +0000
-+++ n/src/graphics/vulkan/primitive_processor.cpp	2026-12-24 09:40:52.618230710 +0000
++++ n/src/graphics/vulkan/primitive_processor.cpp	2026-12-23 14:23:04.435584828 +0000
 @@ -199,7 +199,8 @@
      return false;
    }
@@ -1816,7 +1913,7 @@ diff -ruN b/src/graphics/vulkan/primitive_processor.cpp n/src/graphics/vulkan/pr
  
 diff -ruN b/src/graphics/vulkan/render_target_cache.cpp n/src/graphics/vulkan/render_target_cache.cpp
 --- b/src/graphics/vulkan/render_target_cache.cpp	2026-10-30 07:11:50.000000000 +0000
-+++ n/src/graphics/vulkan/render_target_cache.cpp	2026-12-24 09:40:52.618313753 +0000
++++ n/src/graphics/vulkan/render_target_cache.cpp	2026-12-23 18:43:45.671337633 +0000
 @@ -62,6 +62,14 @@
  //     "always FB because the FSI path is much slower now).",
  //     "GPU");
@@ -2019,7 +2116,7 @@ diff -ruN b/src/graphics/vulkan/render_target_cache.cpp n/src/graphics/vulkan/re
                 (xenos::kEdramTileWidthSamples >> uint32_t(rt_key.Is64bpp())) *
 diff -ruN b/src/graphics/vulkan/shared_memory.cpp n/src/graphics/vulkan/shared_memory.cpp
 --- b/src/graphics/vulkan/shared_memory.cpp	2026-10-30 07:11:50.000000000 +0000
-+++ n/src/graphics/vulkan/shared_memory.cpp	2026-12-24 09:40:52.618212478 +0000
++++ n/src/graphics/vulkan/shared_memory.cpp	2026-12-23 18:52:20.072786587 +0000
 @@ -27,6 +27,16 @@
                      "Use sparse shared memory on Vulkan")
      .lifecycle(rex::cvar::Lifecycle::kRequiresRestart);
@@ -2124,7 +2221,7 @@ diff -ruN b/src/graphics/vulkan/shared_memory.cpp n/src/graphics/vulkan/shared_m
        stage_mask = VK_PIPELINE_STAGE_TRANSFER_BIT;
 diff -ruN b/src/graphics/vulkan/texture_cache.cpp n/src/graphics/vulkan/texture_cache.cpp
 --- b/src/graphics/vulkan/texture_cache.cpp	2026-10-30 07:11:50.000000000 +0000
-+++ n/src/graphics/vulkan/texture_cache.cpp	2026-12-24 09:40:52.618257375 +0000
++++ n/src/graphics/vulkan/texture_cache.cpp	2026-12-23 18:43:45.669916719 +0000
 @@ -35,6 +35,17 @@
  
  REXCVAR_DEFINE_BOOL(non_seamless_cube_map, false, "GPU", "Use non-seamless cube map sampling");
@@ -2187,20 +2284,23 @@ diff -ruN b/src/graphics/vulkan/texture_cache.cpp n/src/graphics/vulkan/texture_
          load_constants_float_convert.guest_offset += level_array_slice_stride_bytes;
 diff -ruN b/src/input/input_system.cpp n/src/input/input_system.cpp
 --- b/src/input/input_system.cpp	2026-10-30 07:11:50.000000000 +0000
-+++ n/src/input/input_system.cpp	2026-12-24 09:40:52.614762867 +0000
-@@ -41,6 +41,11 @@
++++ n/src/input/input_system.cpp	2026-12-25 09:42:14.341991640 +0000
+@@ -41,6 +41,14 @@
  REXCVAR_DEFINE_BOOL(input_vibracion, false, "Input",
                      "Vibracion del mando (desactivada por defecto: a los mandos solo llega "
                      "vibracion cero). true = la vibracion del juego");
 +// Set by a game with its own overlay menu: gets every merged pad state, non-zero = the game sees an idle pad.
 +extern "C" {
 +__attribute__((visibility("default"))) int (*rex_menu_input_hook)(uint16_t buttons, int16_t lx, int16_t ly) = nullptr;
++// The game's own button assignment, applied to what the game sees after the menu hook. sticks = lx, ly, rx, ry.
++__attribute__((visibility("default"))) void (*rex_pad_remap_hook)(uint16_t* buttons, uint8_t* left_trigger,
++                                                                  uint8_t* right_trigger, int16_t* sticks) = nullptr;
 +}
 +
  namespace rex::input {
  
  namespace {
-@@ -277,6 +282,11 @@
+@@ -277,6 +285,21 @@
    if (!any) {
      return X_ERROR_DEVICE_NOT_CONNECTED;
    }
@@ -2208,13 +2308,23 @@ diff -ruN b/src/input/input_system.cpp n/src/input/input_system.cpp
 +      rex_menu_input_hook(uint16_t(merged.gamepad.buttons), int16_t(merged.gamepad.thumb_lx),
 +                          int16_t(merged.gamepad.thumb_ly))) {
 +    merged.gamepad = {};
++  } else if (user_index == 0 && rex_pad_remap_hook) {
++    X_INPUT_GAMEPAD& pad = merged.gamepad;
++    uint16_t buttons = pad.buttons;
++    int16_t sticks[4] = {pad.thumb_lx, pad.thumb_ly, pad.thumb_rx, pad.thumb_ry};
++    rex_pad_remap_hook(&buttons, &pad.left_trigger, &pad.right_trigger, sticks);
++    pad.buttons = buttons;
++    pad.thumb_lx = sticks[0];
++    pad.thumb_ly = sticks[1];
++    pad.thumb_rx = sticks[2];
++    pad.thumb_ry = sticks[3];
 +  }
    if (out_state) {
      *out_state = merged;
    }
 diff -ruN b/src/input/switch/switch_input_driver.cpp n/src/input/switch/switch_input_driver.cpp
 --- b/src/input/switch/switch_input_driver.cpp	2026-10-30 07:11:50.000000000 +0000
-+++ n/src/input/switch/switch_input_driver.cpp	2026-12-24 09:40:52.614818765 +0000
++++ n/src/input/switch/switch_input_driver.cpp	2026-12-23 17:46:16.953453758 +0000
 @@ -197,6 +197,7 @@
     * See DispatchMenuShortcuts.
     */
@@ -2253,7 +2363,7 @@ diff -ruN b/src/input/switch/switch_input_driver.cpp n/src/input/switch/switch_i
    const bool ab_antes = (slot.menu_shortcuts & kBitAb) != 0;
 diff -ruN b/src/kernel/CMakeLists.txt n/src/kernel/CMakeLists.txt
 --- b/src/kernel/CMakeLists.txt	2026-10-30 07:11:50.000000000 +0000
-+++ n/src/kernel/CMakeLists.txt	2026-12-24 09:40:52.613296057 +0000
++++ n/src/kernel/CMakeLists.txt	2026-12-23 12:51:06.000000000 +0000
 @@ -50,7 +50,7 @@
      xboxkrnl/xboxkrnl_rtl.cpp
      xboxkrnl/xboxkrnl_strings.cpp
@@ -2265,7 +2375,7 @@ diff -ruN b/src/kernel/CMakeLists.txt n/src/kernel/CMakeLists.txt
      xboxkrnl/xboxkrnl_audio.cpp
 diff -ruN b/src/kernel/xam/xam_ui.cpp n/src/kernel/xam/xam_ui.cpp
 --- b/src/kernel/xam/xam_ui.cpp	2026-10-30 07:11:50.000000000 +0000
-+++ n/src/kernel/xam/xam_ui.cpp	2026-12-24 09:40:52.614052685 +0000
++++ n/src/kernel/xam/xam_ui.cpp	2026-12-24 09:18:41.662835858 +0000
 @@ -17,6 +17,12 @@
  
  #include <imgui.h>
@@ -2339,7 +2449,7 @@ diff -ruN b/src/kernel/xam/xam_ui.cpp n/src/kernel/xam/xam_ui.cpp
      auto run = [default_text, buffer, buffer_length, buffer_size]() -> X_RESULT {
 diff -ruN b/src/system/xam/user_profile.cpp n/src/system/xam/user_profile.cpp
 --- b/src/system/xam/user_profile.cpp	2026-10-30 07:11:50.000000000 +0000
-+++ n/src/system/xam/user_profile.cpp	2026-12-24 09:40:52.616255798 +0000
++++ n/src/system/xam/user_profile.cpp	2026-12-24 08:52:47.457006950 +0000
 @@ -13,10 +13,13 @@
  
  #include <fmt/format.h>
@@ -2366,7 +2476,7 @@ diff -ruN b/src/system/xam/user_profile.cpp n/src/system/xam/user_profile.cpp
    // https://github.com/arkem/py360/blob/master/py360/constants.py
 diff -ruN b/src/system/xthread.cpp n/src/system/xthread.cpp
 --- b/src/system/xthread.cpp	2026-10-30 07:11:50.000000000 +0000
-+++ n/src/system/xthread.cpp	2026-12-24 09:40:52.616490483 +0000
++++ n/src/system/xthread.cpp	2026-12-24 00:17:52.676735459 +0000
 @@ -46,6 +46,8 @@
  REXCVAR_DEFINE_BOOL(ignore_thread_priorities, true, "Kernel",
                      "Ignores game-specified thread priorities");
@@ -2391,7 +2501,7 @@ diff -ruN b/src/system/xthread.cpp n/src/system/xthread.cpp
    // set_name() stores the name with the handle appended ("Audio Worker (F8000014)"),
 diff -ruN b/src/ui/CMakeLists.txt n/src/ui/CMakeLists.txt
 --- b/src/ui/CMakeLists.txt	2026-10-30 07:11:50.000000000 +0000
-+++ n/src/ui/CMakeLists.txt	2026-12-24 09:40:52.611116563 +0000
++++ n/src/ui/CMakeLists.txt	2026-12-24 08:55:16.321366816 +0000
 @@ -28,7 +28,9 @@
          windowed_app_context_sdl.cpp)
      list(APPEND REXUI_CORE_SOURCES
@@ -2405,7 +2515,7 @@ diff -ruN b/src/ui/CMakeLists.txt n/src/ui/CMakeLists.txt
  # Optional overlay dialogs
 diff -ruN b/src/ui/imgui_drawer.cpp n/src/ui/imgui_drawer.cpp
 --- b/src/ui/imgui_drawer.cpp	2026-10-30 07:11:50.000000000 +0000
-+++ n/src/ui/imgui_drawer.cpp	2026-12-24 09:40:52.611504888 +0000
++++ n/src/ui/imgui_drawer.cpp	2026-12-23 18:52:20.080776574 +0000
 @@ -477,7 +477,8 @@
    // it now if needed.
    DetachIfLastDialogRemoved();
@@ -2418,7 +2528,7 @@ diff -ruN b/src/ui/imgui_drawer.cpp n/src/ui/imgui_drawer.cpp
      if (presenter_) {
 diff -ruN b/src/ui/rex_app.cpp n/src/ui/rex_app.cpp
 --- b/src/ui/rex_app.cpp	2026-10-30 07:11:50.000000000 +0000
-+++ n/src/ui/rex_app.cpp	2026-12-24 09:40:52.612330250 +0000
++++ n/src/ui/rex_app.cpp	2026-12-23 17:46:16.953162021 +0000
 @@ -62,6 +62,8 @@
  #include <filesystem>
  #include <string_view>
@@ -2449,7 +2559,7 @@ diff -ruN b/src/ui/rex_app.cpp n/src/ui/rex_app.cpp
      debug_overlay_->SetPositionFile(config_path_.parent_path() / "overlay_depuracion.txt");
 diff -ruN b/src/ui/switch_keyboard.cpp n/src/ui/switch_keyboard.cpp
 --- b/src/ui/switch_keyboard.cpp	1970-01-01 00:00:00.000000000 +0000
-+++ n/src/ui/switch_keyboard.cpp	2026-12-24 09:40:52.612347123 +0000
++++ n/src/ui/switch_keyboard.cpp	2026-12-24 08:53:03.914885534 +0000
 @@ -0,0 +1,108 @@
 +/* The console's on-screen keyboard (swkbd) and profile selector (psel). */
 +#include <rex/ui/switch_keyboard.h>
@@ -2561,8 +2671,8 @@ diff -ruN b/src/ui/switch_keyboard.cpp n/src/ui/switch_keyboard.cpp
 +}  // namespace rex::ui
 diff -ruN b/src/ui/switch_perf.cpp n/src/ui/switch_perf.cpp
 --- b/src/ui/switch_perf.cpp	2026-10-30 07:11:50.000000000 +0000
-+++ n/src/ui/switch_perf.cpp	2026-12-24 09:40:52.611538178 +0000
-@@ -89,6 +89,8 @@
++++ n/src/ui/switch_perf.cpp	2026-12-25 19:37:52.613724522 +0000
+@@ -89,12 +89,15 @@
  
  /* internal resolution published to the overlays. The game sets it when choosing the video mode. */
  std::atomic<uint32_t> g_resolucion{(1280u << 16) | 720u};
@@ -2571,7 +2681,33 @@ diff -ruN b/src/ui/switch_perf.cpp n/src/ui/switch_perf.cpp
  constexpr u64 kPassiveIntervalNs = 100000000ULL;  // 100 ms, without pausing threads
  // Next to the rexglue logs, in <NRO folder>/logs/rex/.
  std::string StackFlagPath() {
-@@ -801,11 +803,11 @@
+   return std::string(RexSwitchLogDir()) + "perfil_pilas.flag";
+ }
+ constexpr u64 kReportSeconds = 10;
++std::atomic<bool> g_report_on{true};
+ /*
+  * Let the game start first. This only delays stack sampling and the first report, which read the
+  * SD and pause threads. The console overlays (FPS and resolution) are published from second zero:
+@@ -224,6 +227,9 @@
+ std::atomic<bool> g_ab_activas{false};
+ std::atomic<u32> g_skip_mask{0};
+ 
++// The report file follows the log switch of the game (cvar log_enabled); this file is built without the cvars.
++extern "C" void RexSwitchPerfReport(int on) { g_report_on.store(on != 0); }
++
+ extern "C" void RexSwitchPerfToggleAb(void) {
+   const bool nuevo = !g_ab_activas.load(std::memory_order_relaxed);
+   g_ab_activas.store(nuevo, std::memory_order_relaxed);
+@@ -372,7 +378,7 @@
+   std::sort(order.begin(), order.end(),
+             [](size_t a, size_t b) { return g_slots[a].cpu > g_slots[b].cpu; });
+ 
+-  FILE* f = std::fopen(ReportPath().c_str(), "a");
++  FILE* f = g_report_on.load() ? std::fopen(ReportPath().c_str(), "a") : nullptr;
+   if (!f) {
+     g_sample_count = 0;
+     return;
+@@ -801,11 +807,11 @@
      overlay.Paso(armGetSystemTick(), tick_freq, false);
    }
  
@@ -2587,8 +2723,12 @@ diff -ruN b/src/ui/switch_perf.cpp n/src/ui/switch_perf.cpp
      std::fclose(flag);
    }
  
-@@ -816,7 +818,7 @@
-   if (FILE* f = std::fopen(ReportPath().c_str(), "w")) {
+@@ -813,10 +819,10 @@
+   for (unsigned i = 0; i < kCounterCount; ++i) {
+     counters_last[i] = g_counters[i].load(std::memory_order_relaxed);
+   }
+-  if (FILE* f = std::fopen(ReportPath().c_str(), "w")) {
++  if (FILE* f = g_report_on.load() ? std::fopen(ReportPath().c_str(), "w") : nullptr) {
      std::fprintf(f, "imagen 0x%016" PRIx64 ", codigo hasta 0x%016" PRIx64 "\n\n", g_base,
                   g_text_hi);
 -    std::fprintf(f, "Muestreo de pilas: %s\n", sample_stacks ? "activo (1 ms)" : "desactivado");
@@ -2596,7 +2736,7 @@ diff -ruN b/src/ui/switch_perf.cpp n/src/ui/switch_perf.cpp
      std::fclose(f);
    }
  
-@@ -831,7 +833,7 @@
+@@ -831,7 +837,7 @@
    size_t rr = 0;
    size_t mode_index = 0;
    while (true) {
@@ -2605,7 +2745,7 @@ diff -ruN b/src/ui/switch_perf.cpp n/src/ui/switch_perf.cpp
  
      for (size_t tries = 0; sample_stacks && tries < kMaxThreads; ++tries) {
        const size_t idx = rr;
-@@ -1038,6 +1040,11 @@
+@@ -1038,6 +1044,11 @@
    g_intervalo_swap.store(vblanks, std::memory_order_relaxed);
  }
  
@@ -2619,7 +2759,7 @@ diff -ruN b/src/ui/switch_perf.cpp n/src/ui/switch_perf.cpp
      g_counters[id].fetch_add(1, std::memory_order_relaxed);
 diff -ruN b/src/ui/vulkan/vulkan_device.cpp n/src/ui/vulkan/vulkan_device.cpp
 --- b/src/ui/vulkan/vulkan_device.cpp	2026-10-30 07:11:50.000000000 +0000
-+++ n/src/ui/vulkan/vulkan_device.cpp	2026-12-24 09:40:52.611003659 +0000
++++ n/src/ui/vulkan/vulkan_device.cpp	2026-12-23 19:41:23.350942960 +0000
 @@ -22,6 +22,13 @@
  #include <rex/string.h>
  #include <rex/ui/vulkan/device.h>
@@ -2730,7 +2870,7 @@ diff -ruN b/src/ui/vulkan/vulkan_device.cpp n/src/ui/vulkan/vulkan_device.cpp
  #undef XE_UI_VULKAN_FEATURE
 diff -ruN b/src/ui/vulkan/vulkan_instance.cpp n/src/ui/vulkan/vulkan_instance.cpp
 --- b/src/ui/vulkan/vulkan_instance.cpp	2026-10-30 07:11:50.000000000 +0000
-+++ n/src/ui/vulkan/vulkan_instance.cpp	2026-12-24 09:40:52.610898604 +0000
++++ n/src/ui/vulkan/vulkan_instance.cpp	2026-12-23 14:23:04.427207814 +0000
 @@ -27,6 +27,17 @@
  
  REXCVAR_DEFINE_BOOL(vulkan_log_debug_messages, true, "UI/Vulkan", "Log Vulkan debug messages");
@@ -2803,7 +2943,7 @@ diff -ruN b/src/ui/vulkan/vulkan_instance.cpp n/src/ui/vulkan/vulkan_instance.cp
    }
 diff -ruN b/src/ui/vulkan/vulkan_presenter.cpp n/src/ui/vulkan/vulkan_presenter.cpp
 --- b/src/ui/vulkan/vulkan_presenter.cpp	2026-10-30 07:11:50.000000000 +0000
-+++ n/src/ui/vulkan/vulkan_presenter.cpp	2026-12-24 09:40:52.610916849 +0000
++++ n/src/ui/vulkan/vulkan_presenter.cpp	2026-12-23 14:23:04.427361361 +0000
 @@ -11,6 +11,7 @@
  
  #include <algorithm>
@@ -3708,3 +3848,20 @@ diff -ruN b/src/ui/vulkan/vulkan_presenter.cpp n/src/ui/vulkan/vulkan_presenter.
    switch (present_result) {
      case VK_SUCCESS:
        return PaintResult::kPresented;
+--- b/CMakeLists.txt	2026-10-30 07:11:50.000000000 +0000
++++ n/CMakeLists.txt	2026-12-23 14:20:52.000000000 +0000
+@@ -39,8 +39,13 @@
+ # Vulkan: Cross-platform, ON by default on Linux, OFF by default on Windows.
+ if(REXGLUE_PLATFORM_SWITCH)
+     # deko3d is the renderer; the title provides it. No desktop backend.
++    # Without it, Vulkan through the static NVK driver (REXGLUE_SWITCH_NVK_SDK).
+     set(REXGLUE_USE_D3D12 OFF)
+-    set(REXGLUE_USE_VULKAN OFF)
++    if(REXGLUE_SWITCH_DEKO3D)
++        set(REXGLUE_USE_VULKAN OFF)
++    else()
++        set(REXGLUE_USE_VULKAN ON)
++    endif()
+ elseif(WIN32)
+     option(REXGLUE_USE_D3D12  "Enable D3D12 graphics backend" ON)
+     option(REXGLUE_USE_VULKAN "Enable Vulkan graphics backend" OFF)

@@ -18,7 +18,7 @@ add_executable(ra3 src/main.cpp src/speicherpruefung.c src/ra3_aufloesung.cpp sr
 rexglue_setup_target(ra3 GPU_PLUGINS xenos)
 target_link_libraries(rexgpu-xenos PRIVATE deko3d)
 target_compile_definitions(rexgpu-xenos PRIVATE LEGOBATMAN_RELEASE=1)
-rexglue_switch_add_nro(ra3 NAME "Red Alert 3" AUTHOR "Testlauf" VERSION "0.18.0"
+rexglue_switch_add_nro(ra3 NAME "Red Alert 3" AUTHOR "Testlauf" VERSION "0.22.0"
     ICON "${CMAKE_CURRENT_SOURCE_DIR}/assets/icon.jpg")
 set_property(SOURCE ${CMAKE_CURRENT_SOURCE_DIR}/generated/default/ra3_register.cpp
     APPEND PROPERTY COMPILE_OPTIONS "-O0")

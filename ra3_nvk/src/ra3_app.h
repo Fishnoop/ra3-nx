@@ -5,8 +5,11 @@
 #pragma once
 
 #include <algorithm>
+#include <cstdlib>
 #include <filesystem>
+#include <fstream>
 #include <memory>
+#include <optional>
 #include <string>
 #include <string_view>
 #include <system_error>
@@ -30,10 +33,13 @@ REXCVAR_DECLARE(bool, deko_compilar_solo_en_fondo);
 #if REX_PLATFORM_SWITCH
 #include <rex/ui/switch_apm.h>
 #include <rex/ui/switch_keyboard.h>
+#include <switch.h>
 extern "C" void Ra3SpeicherPruefen(void);
+extern "C" void RexSwitchPerfReport(int on);
 #endif
 
 #include "ra3_optionen.h"
+#include "../switch/host/include/rex/ra3_sprache.h"
 #include <rex/system/gpu_plugin.h>
 
 REXCVAR_DEFINE_STRING(ra3_grafik, "deko3d", "RA3", "Bildausgabe: deko3d oder any (Xbox-Nachbildung ueber NVK)")
@@ -71,7 +77,18 @@ class Ra3App : public rex::ReXApp {
     if (!rex::cvar::HasNonDefaultValue("gpu_plugin")) {
       rex::cvar::SetFlagByName("gpu_plugin", "xenos");
     }
+    // Das Spiel und seine Erfolge richten sich nach der Sprache des Xbox-Profils. Ein früher gespeicherter Wert in
+    // ra3.toml darf der gewählten Fassung nicht widersprechen.
+    if (!daten_fehlen_.empty()) REXLOG_ERROR("{}", daten_fehlen_);
+    if (sprache_) {
+      rex::cvar::SetFlagByName("user_language", std::to_string(sprache_->xbox));
+      setenv("RA3_SPRACHE_AKTIV", sprache_->id, 1);  // für das Menü (ra3_menue.cpp)
+      REXLOG_INFO("Sprache: {}", sprache_->id);
+    } else if (!rex::cvar::HasNonDefaultValue("user_language")) {
+      rex::cvar::SetFlagByName("user_language", "3");
+    }
 #if REX_PLATFORM_SWITCH
+    RexSwitchPerfReport(REXCVAR_GET(log_enabled));  // rex_perfil.log
     // Sparsame Vorgaben für die Switch; ra3.toml kann sie überschreiben.
     for (const auto& [name, wert] : {std::pair{"anisotropic_override", "0"},
                                      std::pair{"gamma_render_target_as_unorm16", "false"},
@@ -118,6 +135,8 @@ class Ra3App : public rex::ReXApp {
   //   2. a game_root/ or game/ folder with the extracted disc (sdmc:/ra3-nx/game/ on the Switch).
   //      Before the folder itself: the old port left a lone default.xex beside its NRO, without the maps.
   //      A game/ whose copy has not finished (game/.extracting) does not count.
+  //      The language versions (ra3_sprache.h) also live in games/<name>/ here or one level up, on the Switch
+  //      sdmc:/switch/games/<name>/; the menu's choice (ra3_sprache) decides, else English, else the first one found.
   //   3. the folder itself, if it holds default.xex
   //   4. elsewhere than the Switch, an .iso, the first in alphabetical order
   // Left empty if none is found: the SDK then says what is missing. Runs before
@@ -128,6 +147,7 @@ class Ra3App : public rex::ReXApp {
 #if RA3_DEKO3D
     REXCVAR_SET(deko_compilar_solo_en_fondo, true);
 #endif
+    REXCVAR_SET(log_single_file, true);  // jeder Start überschreibt die Protokolle, der vorige bleibt als _vorher
     if (!paths.game_data_root.empty()) {
       return;
     }
@@ -144,6 +164,13 @@ class Ra3App : public rex::ReXApp {
       return;
     }
 #endif
+    ra3::SetMenuLanguage(EinstellungLesen(paths.config_path, "ra3_menuesprache"));  // für die Meldung unten
+    const auto sprachen = ra3::FindLanguages(folder);
+    if (const auto data = SpracheWaehlen(sprachen, EinstellungLesen(paths.config_path, "ra3_sprache"))) {
+      sprache_ = data->language;
+      paths.game_data_root = data->folder;
+      return;
+    }
     for (const auto& candidate : {folder / "game_root", folder / "game", folder}) {
       if (std::filesystem::is_regular_file(candidate / "default.xex", ec) &&
           !rex::filesystem::DiscExtractionUnfinished(candidate)) {
@@ -163,10 +190,42 @@ class Ra3App : public rex::ReXApp {
 #if !REX_PLATFORM_SWITCH
     if (!isos.empty()) {
       paths.game_data_root = *std::min_element(isos.begin(), isos.end());
+      return;
     }
+#endif
+    // Ohne Daten endet das Programm gleich. Der Grund kommt auf den Bildschirm und ins Protokoll.
+    daten_fehlen_ = ra3::MissingDataMessage(sprachen, folder);
+#if REX_PLATFORM_SWITCH
+    ErrorApplicationConfig meldung;
+    if (R_SUCCEEDED(errorApplicationCreate(&meldung, daten_fehlen_.c_str(), nullptr))) errorApplicationShow(&meldung);
 #endif
   }
 
  private:
+  // Die Einstellungen liest das SDK erst nach OnConfigurePaths; was vorher nötig ist, kommt von hier.
+  static std::string EinstellungLesen(const std::filesystem::path& config, const std::string& name) {
+    std::string wert;
+    std::ifstream datei(config);
+    for (std::string zeile; std::getline(datei, zeile);) {
+      if (!zeile.starts_with(name + " ")) continue;
+      const size_t a = zeile.find('"'), b = zeile.rfind('"');
+      if (a != std::string::npos && b > a) wert = zeile.substr(a + 1, b - a - 1);
+    }
+    return wert;
+  }
+
+  // Die gewünschte Sprachfassung, wenn ihre Daten vollständig sind, sonst die erste vollständige (Englisch zuerst).
+  static std::optional<ra3::LanguageData> SpracheWaehlen(const std::vector<ra3::LanguageData>& sprachen,
+                                                         const std::string& wunsch) {
+    std::optional<ra3::LanguageData> wahl;
+    for (const auto& data : sprachen) {
+      if (data.state != ra3::DataState::kReady) continue;
+      if (!wahl || wunsch == data.language->id) wahl = data;
+    }
+    return wahl;
+  }
+
+  const ra3::Language* sprache_ = nullptr;
+  std::string daten_fehlen_;
   std::unique_ptr<Ra3Optionen> optionen_;
 };

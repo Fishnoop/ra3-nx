@@ -31,7 +31,9 @@ for j in glob.glob(S+'glsl_g/*.vert.json'):
 print('generisch',n,'romfs',len(os.listdir(R)))
 P
 G=~/w/xbox360-nx/ra3_nvk/src/gpu/shaders
-for s in present.vert present.frag resolve.frag; do uam -s ${s#*.} -o romfs/shaders/$s.dksh $G/$s || echo FEHLER $s; done
+sed 's/^#version 460$/#version 460\n#define FXAA/' $G/present.frag > host/present_fxaa.frag.glsl; cp $G/present.frag host/present.frag.glsl; cp $G/menu.frag host/menu.frag.glsl
+for s in present.vert present.frag resolve.frag menu.frag; do uam -s ${s#*.} -o romfs/shaders/$s.dksh $G/$s || echo FEHLER $s; done
+uam -s frag -o romfs/shaders/present_fxaa.frag.dksh host/present_fxaa.frag.glsl || echo FEHLER fxaa
 # Pixel-Shader: einfache Produkte (endlich.py) und die kurze Fassung ohne Alphatest (schnell.py)
 printf '#version 460\nvoid main() {}\n' > host/empty.frag.glsl; uam -s frag -o romfs/shaders/empty.frag.dksh host/empty.frag.glsl || echo FEHLER empty
 for p in host/shader_????????????????.frag.glsl; do

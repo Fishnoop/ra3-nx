@@ -51,3 +51,8 @@ Ab Testbuild 18
   LoadShader(): feste Tabelle statt einer Map nach Adresse. Das Spiel schickt die Shader in den Befehlspuffern
   (IM_LOAD_IMMEDIATE), die Adresse ist also fast jedes Bild neu; die Map lief bis std::bad_alloc voll (Testbuild 16 und 17 auf der Switch).
   Zeile "[nx] memory:" in deko3d.log: belegter Speicher einmal pro Minute.
+
+Ab Testbuild 19
+  Menü: switch/host/ra3_menue.cpp malt es auf der CPU (Schrift über pl:u und stb_truetype), deko3d_backend.cpp DrawMenu()
+  legt es über das Bild (menu.frag). Tastenbelegung: rex_pad_remap_hook im SDK (input_system.cpp).
+  alltr.sh erzeugt present_fxaa.frag aus present.frag (#define FXAA). Testhost: Umgebung RA3_HANDHELD=1 = nicht im Dock.

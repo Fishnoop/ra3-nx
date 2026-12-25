@@ -14,7 +14,13 @@
 **/out/
 __pycache__/
 # Based on projects without a licence file, see THIRD_PARTY.md
-/ra3_nvk/src/gpu/
-/ra3_nvk/switch/
+/ra3_nvk/src/gpu/*
+!/ra3_nvk/src/gpu/shaders/
+/ra3_nvk/src/gpu/shaders/*
+!/ra3_nvk/src/gpu/shaders/menu.frag
+/ra3_nvk/switch/host/*
+!/ra3_nvk/switch/host/include/
+/ra3_nvk/switch/host/include/rex/*
+!/ra3_nvk/switch/host/include/rex/ra3_*.h
 /tools/shader/xenos2glsl.py
 /tools/shader/vs_generic_key.py

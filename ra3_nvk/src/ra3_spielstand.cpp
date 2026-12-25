@@ -13,6 +13,8 @@
 #include <rex/logging.h>
 #include <rex/string.h>
 
+#include "../switch/host/include/rex/ra3_texte.h"
+
 REXCVAR_DEFINE_BOOL(ra3_spielstandname, true, "RA3", "Beim Speichern von Hand nach dem Namen des Spielstands fragen");
 
 namespace {
@@ -85,7 +87,7 @@ REX_HOOK_RAW(sub_822201E0) {
   const auto alt = namen.find(datei);
   const std::string vorschlag = rex::string::to_utf8(alt != namen.end() ? alt->second : Lesen(base, ziel));
   std::string text;
-  if (rex::kernel::xam::xeXamShowKeyboard("Name des Spielstands", "", vorschlag, kMaxZeichen, text) && !text.empty()) {
+  if (rex::kernel::xam::xeXamShowKeyboard(ra3::Tr("Name des Spielstands"), "", vorschlag, kMaxZeichen, text) && !text.empty()) {
     const std::u16string name = rex::string::to_utf16(text);
     if (alt != namen.end() || text != vorschlag) namen[datei] = name;
     Schreiben(ctx, base, ziel, name);

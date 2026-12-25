@@ -17,5 +17,5 @@ These files are needed for the deko3D version. They are based on projects withou
 
 | Missing files | Original |
 |---|---|
-| `ra3_nvk/src/gpu/`, `ra3_nvk/switch/host/` | [rashevskyv/cvhd-recomp](https://github.com/rashevskyv/cvhd-recomp), commit c15926f, `src/gpu` and `switch/host`, partly with changes from [surblazer/legobatman-recomp](https://github.com/surblazer/legobatman-recomp) |
+| `ra3_nvk/src/gpu/` (except `shaders/menu.frag`), `ra3_nvk/switch/host/` (except `include/rex/ra3_*.h`) | [rashevskyv/cvhd-recomp](https://github.com/rashevskyv/cvhd-recomp), commit c15926f, `src/gpu` and `switch/host`, partly with changes from [surblazer/legobatman-recomp](https://github.com/surblazer/legobatman-recomp) |
 | `tools/shader/xenos2glsl.py`, `tools/shader/vs_generic_key.py` | `tools/xenos2glsl.py` in cvhd-recomp, and legobatman-recomp |
